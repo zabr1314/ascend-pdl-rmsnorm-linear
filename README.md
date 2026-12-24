@@ -142,14 +142,16 @@ This builds `libv6_kernels.so`, runs all 10 hardware micro-probes, verifies 15 s
 
 ---
 
-## Related Upstream Contributions (`vllm-project/vllm-ascend`)
+## Related Upstream Contributions & AI Systems Lab Ecosystem
 
-*(All 3 Triton PRs below are currently **Open** with `ci-basic` and `DCO` green, awaiting maintainer review.)*
+*(All upstream PRs below are currently **Open** awaiting maintainer review / E2E CI — see the live [30-Second Verifiable Proof Ledger](https://github.com/zabr1314) for all **24 Open compute-stack PRs across 15 flagship repos**.)*
 
 - **RFC `#27200`** (PDL overlap empirical findings): [Initial dual-stream prototype](https://github.com/vllm-project/vllm-ascend/issues/27200#issuecomment-7988662776) · [V6 PDL vs Native-FFTS+ MIX vs aclnnOut/NZ report](https://github.com/vllm-project/vllm-ascend/issues/27200#issuecomment-8018385987)
-- **PR `#27983`** *(Open)*: `[Performance][Triton]` `fused_recurrent_kda` (**1.77×–3.40×** speedup across 14/14 shapes on 910B4; L2-resident state on decode shapes) — [vllm-project/vllm-ascend#27983](https://github.com/vllm-project/vllm-ascend/pull/27983)
-- **PR `#27982`** *(Open)*: `[Performance][Triton]` `fused_qkvzba_split_reshape_cat` (**1.88×–3.39×** on Qwen3-GDN-10B decode/prefill shapes; small regressions on `Small_B8` `0.92×` and `Odd_S63` `0.86×`) — [vllm-project/vllm-ascend#27982](https://github.com/vllm-project/vllm-ascend/pull/27982)
-- **PR `#27900`** *(Open)*: `[BugFix][Triton]` Softplus numerical stability & `D=256/512` UB overflow fix — [vllm-project/vllm-ascend#27900](https://github.com/vllm-project/vllm-ascend/pull/27900)
+- **`vllm-project/vllm-ascend` Triton PRs** *(Open)*: [`#27983`](https://github.com/vllm-project/vllm-ascend/pull/27983) (`fused_recurrent_kda`, **1.77×–3.40×** 14/14) · [`#27982`](https://github.com/vllm-project/vllm-ascend/pull/27982) (`fused_qkvzba_split_reshape_cat`, up to **3.39×**, 2 small-shape regressions disclosed) · [`#27900`](https://github.com/vllm-project/vllm-ascend/pull/27900) (Softplus & UB overflow fix) · [`#28168`](https://github.com/vllm-project/vllm-ascend/pull/28168) (`swiglu_quant`, **1.07×–1.88×** 22/22) · [`#28215`](https://github.com/vllm-project/vllm-ascend/pull/28215) · [`#28226`](https://github.com/vllm-project/vllm-ascend/pull/28226) · [`#28332`](https://github.com/vllm-project/vllm-ascend/pull/28332) *(4 PRs indexed in [RFC `#27461`](https://github.com/vllm-project/vllm-ascend/issues/27461#issuecomment-8028798832))*
+- **Full Multi-Chip Lab Repositories**:
+  - **Parent Flagship (`Warheads #1–#4` + Fail-Closed Anti-Cheat Referee)**: [`KernelForge v0.7.1` (`ascend-kernel-forge`)](https://github.com/zabr1314/ascend-kernel-forge) ([GitCode Mirror](https://gitcode.com/gcw_jEmkCup3/ascend-kernel-forge))
+  - **Domestic Mirror (GitCode, No-VPN)**: [gcw_jEmkCup3/ascend-pdl-rmsnorm-linear](https://gitcode.com/gcw_jEmkCup3/ascend-pdl-rmsnorm-linear)
+  - **Sibling Projects**: [`openkda-multi-backend`](https://github.com/zabr1314/openkda-multi-backend) (MetaX C550 / ROCm / Ascend / CUDA) · [`DualPolarMuon`](https://github.com/zabr1314/DualPolarMuon) (Post-Muon LLM Pretraining) · [`gpumode-ai-kernels`](https://github.com/zabr1314/gpumode-ai-kernels) (NVIDIA GPU MODE Peak 16/32 #1)
 
 ## License
 
