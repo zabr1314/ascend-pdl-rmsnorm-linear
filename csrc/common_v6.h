@@ -3,6 +3,7 @@
 
 static constexpr uint32_t FLAG_STRIDE_I32 = 16;  // 64B cacheline spacing (zero false sharing)
 static constexpr uint64_t MAX_SPIN = 30000000ULL;
+static constexpr uint16_t MIX_AIV_TO_AIC_FLAG = 6;
 
 template <typename T>
 __aicore__ inline void gm_dcci(__gm__ T* addr) {
@@ -22,7 +23,7 @@ __aicore__ inline bool poll_and_clear_flag(__gm__ int32_t* addr) {
             return true;
         }
         // ~0.15 us scalar backoff prevents 20 AIC cores from flooding the L2 coherence bus
-        // while 40 AIV cores are streaming x_norm writes!
+        // while 40 AIV cores are streaming x_norm writes.
         for (volatile uint32_t d = 0; d < 64; ++d) {
             __asm__ __volatile__("");
         }
@@ -71,8 +72,67 @@ __aicore__ inline void wait_mte1_mte2(uint32_t id) {
     else AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(EVENT_ID5);
 }
 
-// Fast lean AIV RMSNorm + zero-dcci-storm MTE2-burst barrier (AIV_ONLY) or HW SyncAll<true> (MIX)!
-template <bool USE_HW_AIV_SYNC>
+template <uint32_t SLOT>
+__aicore__ inline void rmsnorm_compute_row_pingpong(
+    AscendC::GlobalTensor<half>& xGm,
+    AscendC::GlobalTensor<half>& outGm,
+    AscendC::LocalTensor<half>& x16,
+    AscendC::LocalTensor<half>& y16,
+    AscendC::LocalTensor<float>& xf,
+    AscendC::LocalTensor<float>& sq,
+    AscendC::LocalTensor<float>& gf,
+    AscendC::LocalTensor<float>& work,
+    AscendC::LocalTensor<float>& sum_t,
+    uint32_t r,
+    uint32_t next2_r,
+    bool has_next2,
+    uint32_t K,
+    float inv_k,
+    float eps
+) {
+    constexpr auto EV = (SLOT == 0) ? EVENT_ID0 : EVENT_ID1;
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(EV);
+    AscendC::Cast(xf, x16, AscendC::RoundMode::CAST_NONE, K);
+    if (has_next2) {
+        // Queue next load onto PIPE_MTE2 right after Cast completes; PIPE_V continues immediately!
+        AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(EV);
+        AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(EV);
+        AscendC::DataCopy(x16, xGm[static_cast<uint64_t>(next2_r) * K], K);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(EV);
+    }
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Mul(sq, xf, xf, K);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::ReduceSum<float>(sum_t, sq, work, K);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Muls(sum_t, sum_t, inv_k, 8);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Adds(sum_t, sum_t, eps, 8);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Sqrt(sum_t, sum_t, 8);
+    AscendC::SetFlag<AscendC::HardEvent::V_S>(EV);
+    AscendC::WaitFlag<AscendC::HardEvent::V_S>(EV);
+
+    float inv_rms = 1.0f / sum_t.GetValue(0);
+
+    AscendC::Muls(xf, xf, inv_rms, K);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Mul(xf, xf, gf, K);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(EV);
+    AscendC::Cast(y16, xf, AscendC::RoundMode::CAST_RINT, K);
+    AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(EV);
+    AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(EV);
+    AscendC::DataCopy(outGm[static_cast<uint64_t>(r) * K], y16, K);
+    AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(EV);
+}
+
+// V6 AIV RMSNorm:
+// - Fast 1-row path when n_rows == 1 (M <= 40) with zero redundant sync flags.
+// - True Ping-Pong double-buffered (x16[2], y16[2]) pipeline when n_rows >= 2 (M > 40).
+// - USE_HW_MIX_SYNC=false (AIV_ONLY): zero-dcci MTE2/MTE3 burst barrier + 1280B flag publish.
+// - USE_HW_MIX_SYNC=true  (MIX_AIC_1_2): native HW SyncAll<true>() + CrossCoreSetFlag<0x2, PIPE_MTE3>(6) (ZERO GM flags!).
+template <bool USE_HW_MIX_SYNC>
 __aicore__ inline void aiv_rmsnorm_body(
     AscendC::TPipe& pipe,
     __gm__ uint8_t* x_ptr,
@@ -93,85 +153,83 @@ __aicore__ inline void aiv_rmsnorm_body(
     if (record_ts && vbid == 0) record_ts_slot(ts_gm, 0);
 
     uint32_t active_aivs = (M < vbnum) ? M : vbnum;
-    if constexpr (!USE_HW_AIV_SYNC) {
+    if constexpr (!USE_HW_MIX_SYNC) {
         if (vbid >= active_aivs) return;
     }
 
     AscendC::TBuf<AscendC::TPosition::VECCALC> buf_flag, buf_done_ub, buf_zero_ub;
-    pipe.InitBuffer(buf_flag, 20 * FLAG_STRIDE_I32 * sizeof(int32_t));      // 1280 B
-    pipe.InitBuffer(buf_done_ub, 40 * FLAG_STRIDE_I32 * sizeof(int32_t));   // 2560 B
-    pipe.InitBuffer(buf_zero_ub, 40 * FLAG_STRIDE_I32 * sizeof(int32_t));   // 2560 B
-    auto flag_ub = buf_flag.Get<int32_t>();
-    auto done_ub = buf_done_ub.Get<int32_t>();
-    auto zero_ub = buf_zero_ub.Get<int32_t>();
-
-    if (publish_flags) {
-        if (vbid == 0) {
-            if constexpr (!USE_HW_AIV_SYNC) {
+    if constexpr (!USE_HW_MIX_SYNC) {
+        pipe.InitBuffer(buf_flag, 20 * FLAG_STRIDE_I32 * sizeof(int32_t));      // 1280 B
+        pipe.InitBuffer(buf_done_ub, 40 * FLAG_STRIDE_I32 * sizeof(int32_t));   // 2560 B
+        pipe.InitBuffer(buf_zero_ub, 40 * FLAG_STRIDE_I32 * sizeof(int32_t));   // 2560 B
+        if (publish_flags) {
+            auto flag_ub = buf_flag.Get<int32_t>();
+            auto zero_ub = buf_zero_ub.Get<int32_t>();
+            if (vbid == 0) {
                 if (active_aivs > 1) {
                     AscendC::Duplicate<int32_t>(zero_ub, 0, active_aivs * FLAG_STRIDE_I32);
                     AscendC::PipeBarrier<PIPE_V>();
                 }
+                for (uint32_t c = 0; c < 20; ++c) {
+                    flag_ub.SetValue(c * FLAG_STRIDE_I32, 1);
+                }
+                AscendC::SetFlag<AscendC::HardEvent::S_MTE3>(EVENT_ID2);
+                AscendC::WaitFlag<AscendC::HardEvent::S_MTE3>(EVENT_ID2);
+            } else {
+                flag_ub.SetValue(0, 1);
+                AscendC::SetFlag<AscendC::HardEvent::S_MTE3>(EVENT_ID2);
+                AscendC::WaitFlag<AscendC::HardEvent::S_MTE3>(EVENT_ID2);
             }
-            for (uint32_t c = 0; c < 20; ++c) {
-                flag_ub.SetValue(c * FLAG_STRIDE_I32, 1);
-            }
-            AscendC::SetFlag<AscendC::HardEvent::S_MTE3>(EVENT_ID2);
-            AscendC::WaitFlag<AscendC::HardEvent::S_MTE3>(EVENT_ID2);
-        } else if constexpr (!USE_HW_AIV_SYNC) {
-            flag_ub.SetValue(0, 1);
-            AscendC::SetFlag<AscendC::HardEvent::S_MTE3>(EVENT_ID2);
-            AscendC::WaitFlag<AscendC::HardEvent::S_MTE3>(EVENT_ID2);
         }
     }
 
     if (vbid < active_aivs) {
-        AscendC::TBuf<AscendC::TPosition::VECCALC> buf_x16, buf_g16, buf_xf, buf_sq, buf_gf, buf_work, buf_sum, buf_y16;
-        pipe.InitBuffer(buf_x16, K * sizeof(half));
+        uint32_t n_rows = (M - 1 - vbid) / active_aivs + 1;
+
+        AscendC::TBuf<AscendC::TPosition::VECCALC> buf_x16_0, buf_x16_1, buf_g16, buf_xf, buf_sq, buf_gf, buf_work, buf_sum, buf_y16_0, buf_y16_1;
+        pipe.InitBuffer(buf_x16_0, K * sizeof(half));
         pipe.InitBuffer(buf_g16, K * sizeof(half));
         pipe.InitBuffer(buf_xf, K * sizeof(float));
         pipe.InitBuffer(buf_sq, K * sizeof(float));
         pipe.InitBuffer(buf_gf, K * sizeof(float));
         pipe.InitBuffer(buf_work, K * sizeof(float));
         pipe.InitBuffer(buf_sum, 64);
-        pipe.InitBuffer(buf_y16, K * sizeof(half));
+        pipe.InitBuffer(buf_y16_0, K * sizeof(half));
+
+        bool use_pingpong = (n_rows >= 2) && (K <= 6144);
+        if (use_pingpong) {
+            pipe.InitBuffer(buf_x16_1, K * sizeof(half));
+            pipe.InitBuffer(buf_y16_1, K * sizeof(half));
+        }
 
         AscendC::GlobalTensor<half> xGm, gGm, outGm;
         xGm.SetGlobalBuffer(reinterpret_cast<__gm__ half*>(x_ptr), static_cast<uint64_t>(M) * K);
         gGm.SetGlobalBuffer(reinterpret_cast<__gm__ half*>(gamma_ptr), K);
         outGm.SetGlobalBuffer(reinterpret_cast<__gm__ half*>(xnorm_ptr), static_cast<uint64_t>(M) * K);
 
-        auto x16 = buf_x16.Get<half>();
+        auto x16_0 = buf_x16_0.Get<half>();
         auto g16 = buf_g16.Get<half>();
         auto xf = buf_xf.Get<float>();
         auto sq = buf_sq.Get<float>();
         auto gf = buf_gf.Get<float>();
         auto work = buf_work.Get<float>();
         auto sum_t = buf_sum.Get<float>();
-        auto y16 = buf_y16.Get<half>();
-
-        // Load gamma + first row in parallel
-        AscendC::DataCopy(g16, gGm, K);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(EVENT_ID1);
-        AscendC::DataCopy(x16, xGm[static_cast<uint64_t>(vbid) * K], K);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(EVENT_ID0);
-
-        AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(EVENT_ID1);
-        AscendC::Cast(gf, g16, AscendC::RoundMode::CAST_NONE, K);
+        auto y16_0 = buf_y16_0.Get<half>();
 
         float inv_k = 1.0f / static_cast<float>(static_cast<int32_t>(K));
 
-        for (uint32_t r = vbid; r < M; r += active_aivs) {
-            if (r != vbid) {
-                AscendC::DataCopy(x16, xGm[static_cast<uint64_t>(r) * K], K);
-                AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(EVENT_ID0);
-            }
+        if (n_rows == 1) {
+            // Lean 1-row path: zero loop sync overhead
+            AscendC::DataCopy(g16, gGm, K);
+            AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(EVENT_ID2);
+            AscendC::DataCopy(x16_0, xGm[static_cast<uint64_t>(vbid) * K], K);
+            AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(EVENT_ID0);
+
+            AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(EVENT_ID2);
+            AscendC::Cast(gf, g16, AscendC::RoundMode::CAST_NONE, K);
+
             AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(EVENT_ID0);
-            AscendC::Cast(xf, x16, AscendC::RoundMode::CAST_NONE, K);
-            if (r + active_aivs < M) {
-                AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(EVENT_ID0);
-                AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(EVENT_ID0);
-            }
+            AscendC::Cast(xf, x16_0, AscendC::RoundMode::CAST_NONE, K);
             AscendC::PipeBarrier<PIPE_V>();
             AscendC::Mul(sq, xf, xf, K);
             AscendC::PipeBarrier<PIPE_V>();
@@ -191,31 +249,97 @@ __aicore__ inline void aiv_rmsnorm_body(
             AscendC::PipeBarrier<PIPE_V>();
             AscendC::Mul(xf, xf, gf, K);
             AscendC::PipeBarrier<PIPE_V>();
-            AscendC::Cast(y16, xf, AscendC::RoundMode::CAST_RINT, K);
+            AscendC::Cast(y16_0, xf, AscendC::RoundMode::CAST_RINT, K);
             AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(EVENT_ID0);
             AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(EVENT_ID0);
+            AscendC::DataCopy(outGm[static_cast<uint64_t>(vbid) * K], y16_0, K);
+        } else if (use_pingpong) {
+            // True Ping-Pong double-buffered pipeline: overlaps MTE2(r+1) & MTE3(r-1) with V(r)!
+            auto x16_1 = buf_x16_1.Get<half>();
+            auto y16_1 = buf_y16_1.Get<half>();
 
-            AscendC::DataCopy(outGm[static_cast<uint64_t>(r) * K], y16, K);
-            if (r + active_aivs < M) {
-                AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(EVENT_ID0);
-                AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(EVENT_ID0);
+            AscendC::DataCopy(g16, gGm, K);
+            AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(EVENT_ID2);
+            AscendC::DataCopy(x16_0, xGm[static_cast<uint64_t>(vbid) * K], K);
+            AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(EVENT_ID0);
+            AscendC::DataCopy(x16_1, xGm[static_cast<uint64_t>(vbid + active_aivs) * K], K);
+            AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(EVENT_ID1);
+
+            AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(EVENT_ID2);
+            AscendC::Cast(gf, g16, AscendC::RoundMode::CAST_NONE, K);
+
+            AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(EVENT_ID0);
+            AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(EVENT_ID1);
+
+            for (uint32_t step = 0; step < n_rows; ++step) {
+                uint32_t r = vbid + step * active_aivs;
+                uint32_t next2_r = r + 2 * active_aivs;
+                bool has_next2 = (step + 2 < n_rows);
+                if ((step & 1) == 0) {
+                    rmsnorm_compute_row_pingpong<0>(
+                        xGm, outGm, x16_0, y16_0, xf, sq, gf, work, sum_t,
+                        r, next2_r, has_next2, K, inv_k, eps
+                    );
+                } else {
+                    rmsnorm_compute_row_pingpong<1>(
+                        xGm, outGm, x16_1, y16_1, xf, sq, gf, work, sum_t,
+                        r, next2_r, has_next2, K, inv_k, eps
+                    );
+                }
+            }
+
+            AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(EVENT_ID0);
+            AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(EVENT_ID1);
+        } else {
+            // Safe single-buffered fallback for K > 6144
+            AscendC::DataCopy(g16, gGm, K);
+            AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(EVENT_ID2);
+            AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(EVENT_ID2);
+            AscendC::Cast(gf, g16, AscendC::RoundMode::CAST_NONE, K);
+            for (uint32_t r = vbid; r < M; r += active_aivs) {
+                AscendC::DataCopy(x16_0, xGm[static_cast<uint64_t>(r) * K], K);
+                AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(EVENT_ID0);
+                AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(EVENT_ID0);
+                AscendC::Cast(xf, x16_0, AscendC::RoundMode::CAST_NONE, K);
+                AscendC::PipeBarrier<PIPE_V>();
+                AscendC::Mul(sq, xf, xf, K);
+                AscendC::PipeBarrier<PIPE_V>();
+                AscendC::ReduceSum<float>(sum_t, sq, work, K);
+                AscendC::PipeBarrier<PIPE_V>();
+                AscendC::Muls(sum_t, sum_t, inv_k, 8);
+                AscendC::PipeBarrier<PIPE_V>();
+                AscendC::Adds(sum_t, sum_t, eps, 8);
+                AscendC::PipeBarrier<PIPE_V>();
+                AscendC::Sqrt(sum_t, sum_t, 8);
+                AscendC::SetFlag<AscendC::HardEvent::V_S>(EVENT_ID0);
+                AscendC::WaitFlag<AscendC::HardEvent::V_S>(EVENT_ID0);
+                float inv_rms = 1.0f / sum_t.GetValue(0);
+                AscendC::Muls(xf, xf, inv_rms, K);
+                AscendC::PipeBarrier<PIPE_V>();
+                AscendC::Mul(xf, xf, gf, K);
+                AscendC::PipeBarrier<PIPE_V>();
+                AscendC::Cast(y16_0, xf, AscendC::RoundMode::CAST_RINT, K);
+                AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(EVENT_ID0);
+                AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(EVENT_ID0);
+                AscendC::DataCopy(outGm[static_cast<uint64_t>(r) * K], y16_0, K);
+                AscendC::SetFlag<AscendC::HardEvent::MTE3_MTE2>(EVENT_ID0);
+                AscendC::WaitFlag<AscendC::HardEvent::MTE3_MTE2>(EVENT_ID0);
             }
         }
         AscendC::PipeBarrier<PIPE_MTE3>();
     }
 
     if (publish_flags) {
-        if constexpr (USE_HW_AIV_SYNC) {
-            // Inside MIX_AIC_1_2: hardware AIV-only SyncAll<true>() (~0.3 us, zero AIC stall!)
-            AscendC::SyncAll<true>();
-            if (vbid == 0) {
-                AscendC::GlobalTensor<int32_t> flagsGm;
-                flagsGm.SetGlobalBuffer(reinterpret_cast<__gm__ int32_t*>(flags_ptr), 20 * FLAG_STRIDE_I32);
-                AscendC::DataCopy(flagsGm, flag_ub, 20 * FLAG_STRIDE_I32);
-                AscendC::PipeBarrier<PIPE_MTE3>();
-            }
+        if constexpr (USE_HW_MIX_SYNC) {
+            // Drain every AIV's PIPE_MTE3 writes to L2 BEFORE entering scalar SyncAll<true>()!
+            AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(EVENT_ID5);
+            AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(EVENT_ID5);
+            AscendC::SyncAll<true>();                                    // Hardware all-40-AIV barrier (does NOT touch AIC)
+            AscendC::CrossCoreSetFlag<0x2, PIPE_MTE3>(MIX_AIV_TO_AIC_FLAG);  // Native HW 2-AIV -> 1-AIC FFTS+ signal (ZERO GM!)
         } else {
-            // Inside AIV_ONLY: 1-shot MTE2 DataCopy reads ALL active_aivs flags (ZERO gm_dcci on AIV!)
+            auto flag_ub = buf_flag.Get<int32_t>();
+            auto done_ub = buf_done_ub.Get<int32_t>();
+            auto zero_ub = buf_zero_ub.Get<int32_t>();
             AscendC::GlobalTensor<int32_t> doneGm;
             doneGm.SetGlobalBuffer(reinterpret_cast<__gm__ int32_t*>(aiv_done_ptr), 40 * FLAG_STRIDE_I32);
             if (vbid > 0) {
@@ -257,11 +381,9 @@ __aicore__ inline void aiv_rmsnorm_body(
                     AscendC::WaitFlag<AscendC::HardEvent::S_MTE3>(EVENT_ID3);
                 }
 
-                // Publish ALL 20 per-AIC flags in ONE single 1280B MTE3 DataCopy!
                 AscendC::GlobalTensor<int32_t> flagsGm;
                 flagsGm.SetGlobalBuffer(reinterpret_cast<__gm__ int32_t*>(flags_ptr), 20 * FLAG_STRIDE_I32);
                 AscendC::DataCopy(flagsGm, flag_ub, 20 * FLAG_STRIDE_I32);
-                // Clear aiv_done in ONE single MTE3 DataCopy right after!
                 if (active_aivs > 1) {
                     AscendC::DataCopy(doneGm, zero_ub, active_aivs * FLAG_STRIDE_I32);
                 }
@@ -277,8 +399,11 @@ __aicore__ inline void aiv_rmsnorm_body(
     }
 }
 
-// High-bandwidth pipelined AIC GEMM (supports serial mode=0 and early-prefetch flag-poll mode=1)
-template <uint32_t BM, uint32_t BK_L1, uint32_t BK_L0, uint32_t L1B_STAGES, uint32_t BN_CAP, bool RESIDENT_L1A>
+// High-bandwidth pipelined AIC GEMM:
+//   pdl_mode = 0 : Serial (no early prefetch, no wait)
+//   pdl_mode = 1 : Dual-Stream Zero-Epoch PDL (t=0 W->L1B prefetch + self-clearing GM flag[bid])
+//   pdl_mode = 2 : MIX_AIC_1_2 Native FFTS+ (t=0 W->L1B prefetch + hardware CrossCoreWaitFlag(6), ZERO GM!)
+template <uint32_t BM, uint32_t BK_L1, uint32_t BK_L0, uint32_t L1B_STAGES, uint32_t BN_CAP, bool RESIDENT_L1A, bool ALLOW_HW_MIX_WAIT>
 __aicore__ inline void aic_linear_body(
     AscendC::TPipe& pipe,
     __gm__ uint8_t* xnorm_ptr,
@@ -351,29 +476,39 @@ __aicore__ inline void aic_linear_body(
     uint32_t first_bn = (my_n_total > BN_CAP) ? BN_CAP : my_n_total;
     bool prefetched_first = false;
 
-    if (pdl_mode == 1 && my_n_total > 0) {
-        // AT t=0: Immediately push L1B_STAGES (256-384 KB) of W into MTE2 CONCURRENTLY with AIV RMSNorm!
-        AscendC::Nd2NzParams pb;
-        pb.ndNum = 1; pb.nValue = first_bn; pb.dValue = BK_L1;
-        pb.srcNdMatrixStride = 0; pb.srcDValue = K;
-        pb.dstNzC0Stride = first_bn; pb.dstNzNStride = 1; pb.dstNzMatrixStride = 0;
-        for (uint32_t kt = 0; kt < pref_k; ++kt) {
-            uint64_t w_off = static_cast<uint64_t>(my_n_start) * K + static_cast<uint64_t>(kt) * BK_L1;
-            AscendC::DataCopy(l1b_base[kt * L1B_SLOT_ELEMS], wGm[w_off], pb);
-            set_mte2_mte1(kt);
+    if (pdl_mode == 1 || pdl_mode == 2) {
+        if (my_n_total > 0) {
+            // AT t=0: Immediately push L1B_STAGES (256-384 KB) of W into MTE2 CONCURRENTLY with AIV RMSNorm!
+            AscendC::Nd2NzParams pb;
+            pb.ndNum = 1; pb.nValue = first_bn; pb.dValue = BK_L1;
+            pb.srcNdMatrixStride = 0; pb.srcDValue = K;
+            pb.dstNzC0Stride = first_bn; pb.dstNzNStride = 1; pb.dstNzMatrixStride = 0;
+            for (uint32_t kt = 0; kt < pref_k; ++kt) {
+                uint64_t w_off = static_cast<uint64_t>(my_n_start) * K + static_cast<uint64_t>(kt) * BK_L1;
+                AscendC::DataCopy(l1b_base[kt * L1B_SLOT_ELEMS], wGm[w_off], pb);
+                set_mte2_mte1(kt);
+            }
+            prefetched_first = true;
         }
-        prefetched_first = true;
         if (record_ts && bid == 0) record_ts_slot(ts_gm, 3);
 
-        // Zero-epoch poll & self-clear private per-core flag (MTE2 keeps streaming W in background!)
-        __gm__ int32_t* my_flag = reinterpret_cast<__gm__ int32_t*>(flags_ptr) + bid * FLAG_STRIDE_I32;
-        if (!poll_and_clear_flag(my_flag)) {
-            __gm__ int32_t* err_gm = reinterpret_cast<__gm__ int32_t*>(err_ptr);
-            *err_gm = 1;
-            gm_dcci(err_gm);
-            return;
+        if (pdl_mode == 1) {
+            // ALL 20 AIC cores ALWAYS consume & self-clear their private flag[bid] even if N < 320 (my_n_total == 0)!
+            __gm__ int32_t* my_flag = reinterpret_cast<__gm__ int32_t*>(flags_ptr) + bid * FLAG_STRIDE_I32;
+            if (!poll_and_clear_flag(my_flag)) {
+                __gm__ int32_t* err_gm = reinterpret_cast<__gm__ int32_t*>(err_ptr);
+                *err_gm = 1;
+                gm_dcci(err_gm);
+                return;
+            }
+        } else {
+            if constexpr (ALLOW_HW_MIX_WAIT) {
+                // Native hardware FFTS+ CrossCoreWaitFlag (zero GM flag traffic, zero gm_dcci!)
+                AscendC::CrossCoreWaitFlag(MIX_AIV_TO_AIC_FLAG);
+            }
         }
-        // Order subsequent L1A reads of x_norm strictly after flag clear
+
+        // Order subsequent L1A reads of x_norm strictly after synchronization completes
         AscendC::SetFlag<AscendC::HardEvent::S_MTE2>(EVENT_ID6);
         AscendC::WaitFlag<AscendC::HardEvent::S_MTE2>(EVENT_ID6);
         if (record_ts && bid == 0) record_ts_slot(ts_gm, 4);
@@ -530,6 +665,7 @@ __aicore__ inline void aic_linear_body(
     if (record_ts && bid == 0) record_ts_slot(ts_gm, 5);
 }
 
+template <bool ALLOW_HW_MIX_WAIT>
 __aicore__ inline void dispatch_aic_linear(
     AscendC::TPipe& pipe,
     __gm__ uint8_t* xnorm_ptr,
@@ -544,39 +680,38 @@ __aicore__ inline void dispatch_aic_linear(
     uint32_t pdl_mode,
     uint32_t record_ts
 ) {
-    if (M <= 16) {
-        if (N <= 2560) {
-            aic_linear_body<16, 512, 128, 3, 128, true>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
+    // Guard RESIDENT_L1A with K <= 4096 so K > 4096 safely streams L1A without overflowing 512 KB L1!
+    if (M <= 16 && K <= 4096) {
+        if (N <= 2560 && (K % 512 == 0)) {
+            aic_linear_body<16, 512, 128, 3, 128, true, ALLOW_HW_MIX_WAIT>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
         } else if (N <= 4096) {
-            aic_linear_body<16, 256, 64, 3, 208, true>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
+            aic_linear_body<16, 256, 64, 3, 208, true, ALLOW_HW_MIX_WAIT>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
         } else {
-            aic_linear_body<16, 256, 64, 2, 256, true>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
+            aic_linear_body<16, 256, 64, 2, 256, true, ALLOW_HW_MIX_WAIT>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
         }
     } else if (M <= 32) {
-        if (N <= 2560) {
-            aic_linear_body<32, 512, 128, 3, 128, false>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
+        if (N <= 2560 && (K % 512 == 0)) {
+            aic_linear_body<32, 512, 128, 3, 128, false, ALLOW_HW_MIX_WAIT>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
         } else if (N <= 4096) {
-            aic_linear_body<32, 256, 64, 3, 208, false>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
+            aic_linear_body<32, 256, 64, 3, 208, false, ALLOW_HW_MIX_WAIT>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
         } else {
-            aic_linear_body<32, 256, 64, 3, 256, false>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
+            aic_linear_body<32, 256, 64, 3, 256, false, ALLOW_HW_MIX_WAIT>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
         }
     } else if (M <= 64) {
         if (N <= 2560) {
-            // 64 KB L1A + 256 KB L1B (4 stages * BK_L1=256 * BN=128) = 320 KB, BK_L0=128!
-            aic_linear_body<64, 256, 128, 4, 128, false>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
+            aic_linear_body<64, 256, 128, 4, 128, false, ALLOW_HW_MIX_WAIT>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
         } else if (N <= 4096) {
-            aic_linear_body<64, 256, 64, 3, 208, false>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
+            aic_linear_body<64, 256, 64, 3, 208, false, ALLOW_HW_MIX_WAIT>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
         } else {
-            aic_linear_body<64, 256, 64, 3, 256, false>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
+            aic_linear_body<64, 256, 64, 3, 256, false, ALLOW_HW_MIX_WAIT>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
         }
     } else {
         if (N <= 2560) {
-            aic_linear_body<128, 256, 128, 4, 128, false>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
+            aic_linear_body<128, 256, 128, 4, 128, false, ALLOW_HW_MIX_WAIT>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
         } else if (N <= 4096) {
-            aic_linear_body<128, 256, 64, 3, 208, false>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
+            aic_linear_body<128, 256, 64, 3, 208, false, ALLOW_HW_MIX_WAIT>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
         } else {
-            // Single-tile (BM=128, BN=256): L1A=128KB + L1B=256KB (2 stages) = 384KB, L0C=128KB exact!
-            aic_linear_body<128, 256, 64, 2, 256, false>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
+            aic_linear_body<128, 256, 64, 2, 256, false, ALLOW_HW_MIX_WAIT>(pipe, xnorm_ptr, w_ptr, y_ptr, flags_ptr, err_ptr, ts_gm, M, N, K, pdl_mode, record_ts);
         }
     }
 }

@@ -1,0 +1,320 @@
+/opt/venv/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.2.1 owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/opt/venv/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.2.1/aarch64-linux/ascend_ops_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/opt/venv/lib/python3.11/site-packages/torch_npu/utils/_path_manager.py:66: UserWarning: Permission mismatch: The owner of /opt/venv/lib/python3.11/site-packages/torch_npu/lib/libop_plugin_atb.so does not match.
+  warnings.warn(f"Permission mismatch: The owner of {path} does not match.")
+/opt/venv/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.2.1 owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/opt/venv/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.2.1/aarch64-linux/ascend_ops_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+Environment: torch=2.9.0+cpu, torch_npu=2.9.0, device=Ascend910B4
+=== 1. Building libv6_kernels.so for Ascend910B4 (ASCEND_HOME_PATH=/usr/local/Ascend/cann-9.2.1) ===
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build
+[  2%] Creating directories for 'v6_kernels_precompile'
+[  4%] No download step for 'v6_kernels_precompile'
+[  7%] No update step for 'v6_kernels_precompile'
+[  9%] No patch step for 'v6_kernels_precompile'
+[ 11%] Performing configure step for 'v6_kernels_precompile'
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    DYNAMIC_MODE
+    INCLUDE_DIR
+
+
+-- Build files have been written to: /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_precompile-prefix/src/v6_kernels_precompile-build
+[ 14%] Performing build step for 'v6_kernels_precompile'
+[ 66%] Building CXX object CMakeFiles/precompile_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aiv_rmsnorm_v6.cpp.o
+[ 66%] Building CXX object CMakeFiles/precompile_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aic_linear_v6.cpp.o
+[100%] Building CXX object CMakeFiles/precompile_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/mix_v6_kernel.cpp.o
+[100%] Built target precompile_obj
+[100%] Built target check_src_template
+[ 16%] No install step for 'v6_kernels_precompile'
+[ 19%] Completed 'v6_kernels_precompile'
+[ 19%] Built target v6_kernels_precompile
+[ 21%] Creating directories for 'v6_kernels_preprocess'
+[ 23%] No download step for 'v6_kernels_preprocess'
+[ 26%] No update step for 'v6_kernels_preprocess'
+[ 28%] No patch step for 'v6_kernels_preprocess'
+[ 30%] Performing configure step for 'v6_kernels_preprocess'
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_preprocess-prefix/src/v6_kernels_preprocess-build
+[ 33%] Performing build step for 'v6_kernels_preprocess'
+[ 22%] Building CXX object CMakeFiles/aic_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aiv_rmsnorm_v6.cpp.o
+[ 22%] Building CXX object CMakeFiles/preprocess_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aiv_rmsnorm_v6.cpp.o
+[ 44%] Building CXX object CMakeFiles/aiv_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aiv_rmsnorm_v6.cpp.o
+[ 44%] Building CXX object CMakeFiles/aic_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aic_linear_v6.cpp.o
+[ 55%] Building CXX object CMakeFiles/preprocess_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aic_linear_v6.cpp.o
+[ 66%] Building CXX object CMakeFiles/preprocess_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/mix_v6_kernel.cpp.o
+[ 66%] Built target preprocess_obj
+[ 77%] Building CXX object CMakeFiles/aic_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/mix_v6_kernel.cpp.o
+[ 88%] Building CXX object CMakeFiles/aiv_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aic_linear_v6.cpp.o
+[100%] Building CXX object CMakeFiles/aiv_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/mix_v6_kernel.cpp.o
+[100%] Built target aic_obj
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_preprocess-prefix/src/v6_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aiv_rmsnorm_v6.cpp.o -o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_preprocess-prefix/src/v6_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aiv_rmsnorm_v6.cpp.o/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_preprocess-prefix/src/v6_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aic_linear_v6.cpp.o -o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_preprocess-prefix/src/v6_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aic_linear_v6.cpp.o/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_preprocess-prefix/src/v6_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/mix_v6_kernel.cpp.o -o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_preprocess-prefix/src/v6_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/mix_v6_kernel.cpp.o[100%] Built target merge_aic_obj_text
+[100%] Built target aiv_obj
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_preprocess-prefix/src/v6_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aiv_rmsnorm_v6.cpp.o -o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_preprocess-prefix/src/v6_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aiv_rmsnorm_v6.cpp.o/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_preprocess-prefix/src/v6_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aic_linear_v6.cpp.o -o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_preprocess-prefix/src/v6_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aic_linear_v6.cpp.o/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_preprocess-prefix/src/v6_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/mix_v6_kernel.cpp.o -o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_preprocess-prefix/src/v6_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/mix_v6_kernel.cpp.o[100%] Built target merge_aiv_obj_text
+[WARNING]: Multiple kernel functions are detected. It is recommended to define only one kernel function per file.
+[WARNING]: Multiple kernel functions are detected. It is recommended to define only one kernel function per file.
+[WARNING]: Multiple kernel functions are detected. It is recommended to define only one kernel function per file.
+[100%] Built target _host_cpp
+[ 35%] No install step for 'v6_kernels_preprocess'
+[ 38%] Completed 'v6_kernels_preprocess'
+[ 38%] Built target v6_kernels_preprocess
+[ 40%] Creating directories for 'v6_kernels_host'
+[ 42%] Creating directories for 'v6_kernels_aiv_device'
+[ 45%] Creating directories for 'v6_kernels_aic_device'
+[ 47%] No download step for 'v6_kernels_host'
+[ 50%] No download step for 'v6_kernels_aic_device'
+[ 52%] No download step for 'v6_kernels_aiv_device'
+[ 54%] No update step for 'v6_kernels_host'
+[ 57%] No update step for 'v6_kernels_aiv_device'
+[ 59%] No update step for 'v6_kernels_aic_device'
+[ 61%] No patch step for 'v6_kernels_host'
+[ 64%] No patch step for 'v6_kernels_aiv_device'
+[ 66%] No patch step for 'v6_kernels_aic_device'
+[ 69%] Performing configure step for 'v6_kernels_host'
+[ 71%] Performing configure step for 'v6_kernels_aiv_device'
+[ 73%] Performing configure step for 'v6_kernels_aic_device'
+-- The C compiler identification is GNU 11.4.0
+-- The C compiler identification is GNU 11.4.0
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Generating done
+-- Detecting CXX compile features
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    ASCEND_PYTHON_EXECUTABLE
+
+
+-- Detecting CXX compile features - done
+-- Build files have been written to: /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_host-prefix/src/v6_kernels_host-build
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_aiv_device-prefix/src/v6_kernels_aiv_device-build
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+[ 76%] Performing build step for 'v6_kernels_host'
+-- Generating done
+-- Build files have been written to: /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_aic_device-prefix/src/v6_kernels_aic_device-build
+[ 78%] Performing build step for 'v6_kernels_aiv_device'
+[ 80%] Performing build step for 'v6_kernels_aic_device'
+[ 33%] Building CXX object CMakeFiles/host_bisheng_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aiv_rmsnorm_v6.cpp.o
+[100%] Building CXX object CMakeFiles/device_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/auto_gen/v6_kernels/auto_gen_mix_v6_kernel.cpp.o
+[100%] Building CXX object CMakeFiles/device_aiv_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/auto_gen/v6_kernels/auto_gen_aiv_rmsnorm_v6.cpp.o
+[ 50%] Building CXX object CMakeFiles/device_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/auto_gen/v6_kernels/auto_gen_mix_v6_kernel.cpp.o
+[ 66%] Building CXX object CMakeFiles/host_bisheng_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aic_linear_v6.cpp.o
+[100%] Building CXX object CMakeFiles/host_bisheng_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/mix_v6_kernel.cpp.o
+[100%] Built target host_bisheng_obj
+[ 83%] Performing install step for 'v6_kernels_host'
+Consolidate compiler generated dependencies of target host_bisheng_obj
+[100%] Built target host_bisheng_obj
+Install the project...
+-- Install configuration: "Release"
+-- Installing: /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_host_dir/./objects-Release/host_bisheng_obj/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aiv_rmsnorm_v6.cpp.o
+-- Installing: /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_host_dir/./objects-Release/host_bisheng_obj/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aic_linear_v6.cpp.o
+-- Installing: /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_host_dir/./objects-Release/host_bisheng_obj/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/mix_v6_kernel.cpp.o
+[ 85%] Completed 'v6_kernels_host'
+[ 85%] Built target v6_kernels_host
+[100%] Building CXX object CMakeFiles/device_aic_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/auto_gen/v6_kernels/auto_gen_aic_linear_v6.cpp.o
+[100%] Built target device_obj
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld  -m aicorelinux -r  -Ttext=0 /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_aiv_device-prefix/src/v6_kernels_aiv_device-build/CMakeFiles/device_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/auto_gen/v6_kernels/auto_gen_mix_v6_kernel.cpp.o -static -o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_aiv_device_dir/device.o
+[100%] Built target device_aiv_obj
+[100%] Built target merge_device_obj
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld  -m aicorelinux -r  -Ttext=0 /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_aiv_device-prefix/src/v6_kernels_aiv_device-build/CMakeFiles/device_aiv_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/auto_gen/v6_kernels/auto_gen_aiv_rmsnorm_v6.cpp.o -static -o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_aiv_device_dir/device_aiv.o
+[100%] Built target merge_aiv_device_obj
+[ 88%] No install step for 'v6_kernels_aiv_device'
+[ 90%] Completed 'v6_kernels_aiv_device'
+[ 90%] Built target v6_kernels_aiv_device
+[100%] Built target device_obj
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld  -m aicorelinux -r  -Ttext=0 /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_aic_device-prefix/src/v6_kernels_aic_device-build/CMakeFiles/device_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/auto_gen/v6_kernels/auto_gen_mix_v6_kernel.cpp.o -static -o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_aic_device_dir/device.o
+[100%] Built target merge_device_obj
+[100%] Built target device_aic_obj
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld  -m aicorelinux -r  -Ttext=0 /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_aic_device-prefix/src/v6_kernels_aic_device-build/CMakeFiles/device_aic_obj.dir/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/auto_gen/v6_kernels/auto_gen_aic_linear_v6.cpp.o -static -o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_aic_device_dir/device_aic.o
+[100%] Built target merge_aic_device_obj
+[ 92%] No install step for 'v6_kernels_aic_device'
+[ 95%] Completed 'v6_kernels_aic_device'
+[ 95%] Built target v6_kernels_aic_device
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -x -m aicorelinux   -Ttext=0 /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_aic_device_dir/device.o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_aiv_device_dir/device.o -static -o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_merge_obj_dir/device.o
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -x -m aicorelinux   -Ttext=0 /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_aic_device_dir/device_aic.o -static -o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_merge_obj_dir/device_aic.o
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -x -m aicorelinux   -Ttext=0 /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_aiv_device_dir/device_aiv.o -static -o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_merge_obj_dir/device_aiv.o
+[ 95%] Built target v6_kernels_merge_obj
+[ 97%] Building CXX object CMakeFiles/v6_kernels_host_stub_obj.dir/auto_gen/v6_kernels/host_stub.cpp.o
+[ 97%] Built target v6_kernels_host_stub_obj
+[100%] Linking CXX shared library lib/libv6_kernels.so
+/usr/local/Ascend/cann-9.2.1/bin/ascendc_pack_kernel /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/CMakeFiles/v6_kernels_host_stub_obj.dir/auto_gen/v6_kernels/host_stub.cpp.o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_merge_obj_dir/device.o 0 /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/CMakeFiles/v6_kernels_host_stub_obj.dir/auto_gen/v6_kernels/host_stub.cpp.o
+/usr/local/Ascend/cann-9.2.1/bin/ascendc_pack_kernel /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/CMakeFiles/v6_kernels_host_stub_obj.dir/auto_gen/v6_kernels/host_stub.cpp.o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_merge_obj_dir/device_aiv.o 1 /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/CMakeFiles/v6_kernels_host_stub_obj.dir/auto_gen/v6_kernels/host_stub.cpp.o
+/usr/local/Ascend/cann-9.2.1/bin/ascendc_pack_kernel /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/CMakeFiles/v6_kernels_host_stub_obj.dir/auto_gen/v6_kernels/host_stub.cpp.o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_merge_obj_dir/device_aic.o 2 /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/CMakeFiles/v6_kernels_host_stub_obj.dir/auto_gen/v6_kernels/host_stub.cpp.o
+recompile: /usr/bin/c++ -fPIC -O3 -DNDEBUG -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -s -shared -Wl,-soname,libv6_kernels.so -o lib/libv6_kernels.so CMakeFiles/v6_kernels_host_stub_obj.dir/auto_gen/v6_kernels/host_stub.cpp.o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_host_dir/objects-Release/host_bisheng_obj/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aic_linear_v6.cpp.o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_host_dir/objects-Release/host_bisheng_obj/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/aiv_rmsnorm_v6.cpp.o /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/v6_kernels_host_dir/objects-Release/host_bisheng_obj/opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/mix_v6_kernel.cpp.o    -L/usr/local/Ascend/cann-9.2.1/lib64  -L/usr/local/Ascend/cann-9.2.1/tools/simulator/Ascend910B4/lib  /usr/local/Ascend/cann-9.2.1/lib64/libascendc_runtime.a -lascend_dump -lc_sec
+[100%] Built target v6_kernels
+Built OK: /opt/atomgit/ascend-pdl-rmsnorm-linear/build_v6/build/lib/libv6_kernels.so
+
+=== 2. Hardware Launch & Sync Micro-Probes under NPUGraph (P50 / P95 us) ===
+  empty_aiv(1)                              : P50=  1.25 us  P95=  1.64 us
+  empty_aiv(40)                             : P50=  4.64 us  P95=  4.73 us
+  empty_aic(20)                             : P50=  2.54 us  P95=  2.65 us
+  empty_serial(AIV1->AIC20)                 : P50=  3.08 us  P95=  3.22 us
+  empty_dual_stream(AIV1||AIC20)            : P50=  3.82 us  P95=  3.96 us
+  empty_serial(AIV40->AIC20)                : P50=  6.51 us  P95=  6.73 us
+  empty_dual_stream(AIV40||AIC20)           : P50=  6.75 us  P95=  6.82 us
+  empty_mix(20)                             : P50=  9.17 us  P95=  9.29 us
+  empty_mix(20)+SyncAll<false>              : P50= 11.69 us  P95= 11.82 us
+  empty_mix(20)+SyncAll<true>+CCFlag<0x2>   : P50= 11.35 us  P95= 11.54 us
+
+=== 3. Correctness + Edge Cases (N<320, K>4096) + 50x Mutated ACLGraph Replays ===
+  (  1,2560,4096) PASS: Serial=0.00e+00 PDL_V6=0.00e+00 MIX_V6=0.00e+00
+  (  7,2560,4096) PASS: Serial=0.00e+00 PDL_V6=0.00e+00 MIX_V6=0.00e+00
+  ( 16,2560,4096) PASS: Serial=9.77e-04 PDL_V6=9.77e-04 MIX_V6=9.77e-04
+  ( 32,2560,4096) PASS: Serial=1.95e-03 PDL_V6=1.95e-03 MIX_V6=1.95e-03
+  ( 64,2560,4096) PASS: Serial=1.95e-03 PDL_V6=1.95e-03 MIX_V6=1.95e-03
+  (128,2560,4096) PASS: Serial=1.95e-03 PDL_V6=1.95e-03 MIX_V6=1.95e-03
+  ( 16,4096,4096) PASS: Serial=4.88e-04 PDL_V6=4.88e-04 MIX_V6=4.88e-04
+  ( 64,4096,4096) PASS: Serial=1.95e-03 PDL_V6=1.95e-03 MIX_V6=1.95e-03 + 50x mutated ACLGraph replays (PDL_V6 & MIX_V6) PASS!
+  (128,4096,4096) PASS: Serial=1.95e-03 PDL_V6=1.95e-03 MIX_V6=1.95e-03
+  ( 16,5120,4096) PASS: Serial=1.95e-03 PDL_V6=1.95e-03 MIX_V6=1.95e-03
+  ( 64,5120,4096) PASS: Serial=1.95e-03 PDL_V6=1.95e-03 MIX_V6=1.95e-03
+  (128,5120,4096) PASS: Serial=1.95e-03 PDL_V6=1.95e-03 MIX_V6=1.95e-03
+  ( 16, 128,4096) PASS: Serial=9.77e-04 PDL_V6=9.77e-04 MIX_V6=9.77e-04
+  ( 16,2560,5120) PASS: Serial=1.95e-03 PDL_V6=1.95e-03 MIX_V6=1.95e-03
+  ( 64,4096,5120) PASS: Serial=1.95e-03 PDL_V6=1.95e-03 MIX_V6=1.95e-03
+  FRACTAL_NZ (format=29) F.linear baseline enabled: True
+
+=== 4. Cycle-Accurate Overlap Timeline (PDL_V6 vs MIX_V6, 50 MHz) ===
+  ( 16,2560) PDL_V6: aiv=[ 0.00.. 6.84] | aic_start= 1.90 pref_iss= 3.24 sync_done= 6.92 aic_done=14.68 us (handoff=+0.08 us)
+  ( 16,2560) MIX_V6: aiv=[ 2.06.. 9.62] | aic_start= 0.00 pref_iss= 0.34 sync_done= 9.92 aic_done=16.04 us (handoff=+0.30 us)
+  ( 64,4096) PDL_V6: aiv=[ 0.00..13.20] | aic_start= 3.48 pref_iss= 8.46 sync_done=13.44 aic_done=28.60 us (handoff=+0.24 us)
+  ( 64,4096) MIX_V6: aiv=[ 0.00.. 9.34] | aic_start= 1.72 pref_iss= 2.44 sync_done= 9.62 aic_done=27.90 us (handoff=+0.28 us)
+  ( 64,5120) PDL_V6: aiv=[ 0.00..14.62] | aic_start= 2.82 pref_iss= 8.20 sync_done=15.36 aic_done=34.14 us (handoff=+0.74 us)
+  ( 64,5120) MIX_V6: aiv=[ 0.00..13.00] | aic_start= 5.32 pref_iss= 6.56 sync_done=13.28 aic_done=31.40 us (handoff=+0.28 us)
+  (128,4096) PDL_V6: aiv=[ 0.00..18.08] | aic_start= 3.24 pref_iss= 9.28 sync_done=18.70 aic_done=38.74 us (handoff=+0.62 us)
+  (128,4096) MIX_V6: aiv=[ 0.00..14.62] | aic_start= 5.30 pref_iss= 5.84 sync_done=14.92 aic_done=35.26 us (handoff=+0.30 us)
+
+=== 5. Standalone AIV RMSNorm Micro-Benchmark (K=4096, NPUGraph P50 us) ===
+  Note: torch_npu.npu_rms_norm also writes FP32 rstd [M, 1]; OurAIV writes x_norm only (inference).
+     M |  aclnnRMS | OurAIV_V6 |      Delta
+     1 |      4.61 |      3.94 |    +14.5%
+     8 |      4.68 |      4.26 |     +9.0%
+    16 |      5.41 |      5.17 |     +4.5%
+    32 |      7.44 |      7.46 |     -0.3%
+    64 |      8.14 |      9.46 |    -16.2%
+   128 |      9.36 |     10.34 |    -10.5%
+
+=== 6. L2-HOT FAIR SHOWDOWN under NPUGraph (P50 us) ===
+Shape (M,N,K)   | aclnnPr | aclnnOut | aclnnNZ | aclnnLn |  OurAIC |  Serial |  PDL_V6 |  MIX_V6 | PDL/Ser | MIX/Ser |      Best/Out
+(  1,2560,4096) |   16.13 |    16.11 |   16.06 |   13.17 |   12.09 |   14.26 |   14.59 |   19.56 |   -2.3% |  -37.2% | Ser  +11.5%
+(  4,2560,4096) |   15.71 |    15.88 |   15.36 |   12.96 |   12.31 |   14.45 |   14.79 |   20.00 |   -2.4% |  -38.4% | Ser   +9.0%
+(  8,2560,4096) |   16.00 |    15.97 |   15.82 |   13.11 |   12.51 |   15.18 |   15.29 |   19.98 |   -0.7% |  -31.6% | Ser   +5.0%
+( 16,2560,4096) |   17.74 |    17.95 |   17.58 |   13.77 |   12.76 |   16.41 |   16.06 |   20.83 |   +2.1% |  -27.0% | PDL  +10.5%
+( 32,2560,4096) |   20.79 |    20.96 |   20.67 |   14.85 |   14.95 |   20.84 |   18.49 |   22.42 |  +11.3% |   -7.6% | PDL  +11.8%
+( 64,2560,4096) |   21.63 |    21.95 |   21.74 |   15.45 |   16.60 |   24.34 |   22.84 |   25.22 |   +6.2% |   -3.6% | PDL   -4.0%
+(128,2560,4096) |   26.19 |    26.30 |   26.50 |   18.47 |   20.44 |   29.11 |   27.37 |   30.68 |   +6.0% |   -5.4% | PDL   -4.0%
+(  1,4096,4096) |   20.97 |    20.85 |   20.72 |   17.97 |   15.74 |   17.92 |   17.46 |   22.37 |   +2.6% |  -24.8% | PDL  +16.2%
+(  4,4096,4096) |   20.56 |    20.63 |   20.40 |   18.04 |   15.78 |   18.07 |   17.74 |   22.84 |   +1.8% |  -26.4% | PDL  +14.0%
+(  8,4096,4096) |   20.92 |    20.87 |   20.75 |   17.95 |   15.94 |   18.59 |   18.18 |   23.04 |   +2.2% |  -24.0% | PDL  +12.9%
+( 16,4096,4096) |   21.19 |    21.23 |   20.60 |   17.24 |   16.62 |   20.26 |   19.28 |   24.36 |   +4.9% |  -20.2% | PDL   +9.2%
+( 32,4096,4096) |   26.41 |    26.40 |   26.17 |   20.53 |   19.46 |   25.03 |   23.24 |   26.47 |   +7.1% |   -5.8% | PDL  +12.0%
+( 64,4096,4096) |   31.59 |    31.55 |   31.84 |   25.19 |   21.63 |   29.37 |   27.15 |   29.94 |   +7.6% |   -1.9% | PDL  +14.0%
+(128,4096,4096) |   37.84 |    37.96 |   38.12 |   30.14 |   27.53 |   36.25 |   33.42 |   38.79 |   +7.8% |   -7.0% | PDL  +12.0%
+(  1,5120,4096) |   21.28 |    21.18 |   20.51 |   18.34 |   18.01 |   20.26 |   20.11 |   24.75 |   +0.8% |  -22.2% | PDL   +5.1%
+(  4,5120,4096) |   20.74 |    20.80 |   20.25 |   18.17 |   17.96 |   20.22 |   20.20 |   25.03 |   +0.1% |  -23.8% | PDL   +2.9%
+(  8,5120,4096) |   21.54 |    21.66 |   20.58 |   18.53 |   18.22 |   20.86 |   20.71 |   25.91 |   +0.7% |  -24.2% | PDL   +4.4%
+( 16,5120,4096) |   22.82 |    22.80 |   21.81 |   18.91 |   18.71 |   22.25 |   21.80 |   26.89 |   +2.0% |  -20.9% | PDL   +4.4%
+( 32,5120,4096) |   28.41 |    28.34 |   28.29 |   22.66 |   21.48 |   27.27 |   24.91 |   28.30 |   +8.6% |   -3.8% | PDL  +12.1%
+( 64,5120,4096) |   31.86 |    31.75 |   31.45 |   25.18 |   23.07 |   30.90 |   28.19 |   31.01 |   +8.8% |   -0.4% | PDL  +11.2%
+(128,5120,4096) |   39.08 |    39.05 |   39.74 |   31.19 |   27.70 |   36.42 |   34.76 |   38.77 |   +4.6% |   -6.4% | PDL  +11.0%
+
+=== 7. L2-COLD (>320 MB Multi-Layer Decode) FAIR SHOWDOWN under NPUGraph (P50 us) ===
+Shape (M,N,K)   | aclnnPr | aclnnOut | aclnnNZ | aclnnLn |  OurAIC |  Serial |  PDL_V6 |  MIX_V6 | PDL/Ser | MIX/Ser |      Best/Out
+(  1,2560,4096) |   36.93 |    36.79 |   36.10 |   33.31 |   32.69 |   35.18 |   34.30 |   38.40 |   +2.5% |   -9.2% | PDL   +6.8%
+(  8,2560,4096) |   36.62 |    36.67 |   35.51 |   33.36 |   33.05 |   36.03 |   34.58 |   38.65 |   +4.0% |   -7.3% | PDL   +5.7%
+( 16,2560,4096) |   37.09 |    37.09 |   36.74 |   33.16 |   33.71 |   37.10 |   34.82 |   38.94 |   +6.1% |   -5.0% | PDL   +6.1%
+( 32,2560,4096) |   39.82 |    39.81 |   39.65 |   34.31 |   34.56 |   40.07 |   36.24 |   39.99 |   +9.5% |   +0.2% | PDL   +8.9%
+( 64,2560,4096) |   39.74 |    39.74 |   38.64 |   33.30 |   34.34 |   41.74 |   37.43 |   40.35 |  +10.3% |   +3.3% | PDL   +5.8%
+(128,2560,4096) |   42.25 |    42.17 |   40.69 |   34.73 |   36.51 |   44.28 |   39.78 |   42.30 |  +10.2% |   +4.5% | PDL   +5.7%
+(  1,4096,4096) |   54.58 |    54.70 |   53.17 |   51.56 |   50.76 |   53.34 |   52.06 |   56.63 |   +2.4% |   -6.2% | PDL   +4.8%
+(  8,4096,4096) |   54.70 |    54.64 |   53.35 |   51.57 |   51.37 |   54.53 |   52.32 |   56.81 |   +4.0% |   -4.2% | PDL   +4.2%
+( 16,4096,4096) |   55.70 |    55.84 |   54.90 |   52.42 |   51.70 |   55.22 |   52.67 |   57.46 |   +4.6% |   -4.1% | PDL   +5.7%
+( 32,4096,4096) |   58.68 |    58.73 |   57.95 |   53.64 |   52.96 |   58.85 |   54.54 |   58.62 |   +7.3% |   +0.4% | PDL   +7.1%
+( 64,4096,4096) |   60.80 |    60.87 |   59.56 |   54.31 |   54.03 |   61.43 |   56.77 |   59.80 |   +7.6% |   +2.7% | PDL   +6.7%
+(128,4096,4096) |   63.72 |    63.72 |   62.05 |   56.85 |   57.27 |   65.90 |   60.01 |   63.25 |   +8.9% |   +4.0% | PDL   +5.8%
+(  1,5120,4096) |   65.93 |    65.82 |   64.38 |   62.21 |   61.53 |   64.16 |   63.05 |   67.73 |   +1.7% |   -5.6% | PDL   +4.2%
+(  8,5120,4096) |   65.80 |    65.62 |   64.45 |   62.19 |   61.95 |   65.10 |   63.21 |   67.87 |   +2.9% |   -4.3% | PDL   +3.7%
+( 16,5120,4096) |   66.61 |    66.58 |   65.75 |   62.47 |   62.35 |   66.01 |   63.49 |   68.08 |   +3.8% |   -3.1% | PDL   +4.6%
+( 32,5120,4096) |   69.17 |    69.12 |   68.37 |   63.74 |   62.96 |   68.79 |   64.89 |   69.00 |   +5.7% |   -0.3% | PDL   +6.1%
+( 64,5120,4096) |   69.65 |    69.80 |   67.88 |   63.16 |   63.94 |   71.21 |   66.53 |   69.74 |   +6.6% |   +2.1% | PDL   +4.7%
+(128,5120,4096) |   72.42 |    72.56 |   71.10 |   65.18 |   65.19 |   72.90 |   69.05 |   72.92 |   +5.3% |   -0.0% | PDL   +4.8%
+
+PDL_VS_MIX_V6_COMPLETE_SUCCESS

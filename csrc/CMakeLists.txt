@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(pdl_mix_v5)
+project(pdl_mix_v6)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_BUILD_TYPE "Release" CACHE STRING "" FORCE)
 set(RUN_MODE "npu" CACHE STRING "")
@@ -13,8 +13,8 @@ set(ASCEND_HOME_PATH ${ASCEND_CANN_PACKAGE_PATH})
 
 include(${ASCEND_CANN_PACKAGE_PATH}/tools/tikcpp/ascendc_kernel_cmake/ascendc.cmake)
 
-ascendc_library(v5_kernels SHARED
-    aiv_rmsnorm_v5.cpp
-    aic_linear_v5.cpp
-    mix_v5_kernel.cpp
+ascendc_library(v6_kernels SHARED
+    aiv_rmsnorm_v6.cpp
+    aic_linear_v6.cpp
+    mix_v6_kernel.cpp
 )
