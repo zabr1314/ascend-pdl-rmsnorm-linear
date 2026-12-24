@@ -1,0 +1,285 @@
+/opt/venv/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.2.1 owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/opt/venv/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.2.1/aarch64-linux/ascend_ops_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/opt/venv/lib/python3.11/site-packages/torch_npu/utils/_path_manager.py:66: UserWarning: Permission mismatch: The owner of /opt/venv/lib/python3.11/site-packages/torch_npu/lib/libop_plugin_atb.so does not match.
+  warnings.warn(f"Permission mismatch: The owner of {path} does not match.")
+/opt/venv/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.2.1 owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/opt/venv/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.2.1/aarch64-linux/ascend_ops_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+=== 0. Inspect ffts_cross_core_sync / SyncAll<false> impl in CANN 9.2.1 ===
+(no ffts_cross_core_sync match)
+
+=== 1. Building libmix_v3_kernels.so ===
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /opt/atomgit/mix_v3/build
+[  2%] Creating directories for 'mix_v3_kernels_precompile'
+[  4%] No download step for 'mix_v3_kernels_precompile'
+[  7%] No update step for 'mix_v3_kernels_precompile'
+[  9%] No patch step for 'mix_v3_kernels_precompile'
+[ 11%] Performing configure step for 'mix_v3_kernels_precompile'
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    DYNAMIC_MODE
+    INCLUDE_DIR
+
+
+-- Build files have been written to: /opt/atomgit/mix_v3/build/mix_v3_kernels_precompile-prefix/src/mix_v3_kernels_precompile-build
+[ 14%] Performing build step for 'mix_v3_kernels_precompile'
+[ 33%] Building CXX object CMakeFiles/precompile_obj.dir/opt/atomgit/mix_v3/micro_aic.cpp.o
+[ 66%] Building CXX object CMakeFiles/precompile_obj.dir/opt/atomgit/mix_v3/micro_mix.cpp.o
+[100%] Building CXX object CMakeFiles/precompile_obj.dir/opt/atomgit/mix_v3/mix_v3_kernel.cpp.o
+[100%] Built target precompile_obj
+[100%] Built target check_src_template
+[ 16%] No install step for 'mix_v3_kernels_precompile'
+[ 19%] Completed 'mix_v3_kernels_precompile'
+[ 19%] Built target mix_v3_kernels_precompile
+[ 21%] Creating directories for 'mix_v3_kernels_preprocess'
+[ 23%] No download step for 'mix_v3_kernels_preprocess'
+[ 26%] No update step for 'mix_v3_kernels_preprocess'
+[ 28%] No patch step for 'mix_v3_kernels_preprocess'
+[ 30%] Performing configure step for 'mix_v3_kernels_preprocess'
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /opt/atomgit/mix_v3/build/mix_v3_kernels_preprocess-prefix/src/mix_v3_kernels_preprocess-build
+[ 33%] Performing build step for 'mix_v3_kernels_preprocess'
+[ 22%] Building CXX object CMakeFiles/preprocess_obj.dir/opt/atomgit/mix_v3/micro_aic.cpp.o
+[ 22%] Building CXX object CMakeFiles/aiv_obj.dir/opt/atomgit/mix_v3/micro_aic.cpp.o
+[ 44%] Building CXX object CMakeFiles/preprocess_obj.dir/opt/atomgit/mix_v3/micro_mix.cpp.o
+[ 44%] Building CXX object CMakeFiles/aic_obj.dir/opt/atomgit/mix_v3/micro_aic.cpp.o
+[ 55%] Building CXX object CMakeFiles/aic_obj.dir/opt/atomgit/mix_v3/micro_mix.cpp.o
+[ 66%] Building CXX object CMakeFiles/preprocess_obj.dir/opt/atomgit/mix_v3/mix_v3_kernel.cpp.o
+[ 66%] Built target preprocess_obj
+[ 77%] Building CXX object CMakeFiles/aic_obj.dir/opt/atomgit/mix_v3/mix_v3_kernel.cpp.o
+[ 88%] Building CXX object CMakeFiles/aiv_obj.dir/opt/atomgit/mix_v3/micro_mix.cpp.o
+[100%] Building CXX object CMakeFiles/aiv_obj.dir/opt/atomgit/mix_v3/mix_v3_kernel.cpp.o
+[100%] Built target aiv_obj
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/mix_v3/build/mix_v3_kernels_preprocess-prefix/src/mix_v3_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/mix_v3/micro_aic.cpp.o -o /opt/atomgit/mix_v3/build/mix_v3_kernels_preprocess-prefix/src/mix_v3_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/mix_v3/micro_aic.cpp.o/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/mix_v3/build/mix_v3_kernels_preprocess-prefix/src/mix_v3_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/mix_v3/micro_mix.cpp.o -o /opt/atomgit/mix_v3/build/mix_v3_kernels_preprocess-prefix/src/mix_v3_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/mix_v3/micro_mix.cpp.o/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/mix_v3/build/mix_v3_kernels_preprocess-prefix/src/mix_v3_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/mix_v3/mix_v3_kernel.cpp.o -o /opt/atomgit/mix_v3/build/mix_v3_kernels_preprocess-prefix/src/mix_v3_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/mix_v3/mix_v3_kernel.cpp.o[100%] Built target merge_aiv_obj_text
+[100%] Built target aic_obj
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/mix_v3/build/mix_v3_kernels_preprocess-prefix/src/mix_v3_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/mix_v3/micro_aic.cpp.o -o /opt/atomgit/mix_v3/build/mix_v3_kernels_preprocess-prefix/src/mix_v3_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/mix_v3/micro_aic.cpp.o/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/mix_v3/build/mix_v3_kernels_preprocess-prefix/src/mix_v3_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/mix_v3/micro_mix.cpp.o -o /opt/atomgit/mix_v3/build/mix_v3_kernels_preprocess-prefix/src/mix_v3_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/mix_v3/micro_mix.cpp.o/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/mix_v3/build/mix_v3_kernels_preprocess-prefix/src/mix_v3_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/mix_v3/mix_v3_kernel.cpp.o -o /opt/atomgit/mix_v3/build/mix_v3_kernels_preprocess-prefix/src/mix_v3_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/mix_v3/mix_v3_kernel.cpp.o[100%] Built target merge_aic_obj_text
+[100%] Built target _host_cpp
+[ 35%] No install step for 'mix_v3_kernels_preprocess'
+[ 38%] Completed 'mix_v3_kernels_preprocess'
+[ 38%] Built target mix_v3_kernels_preprocess
+[ 45%] Creating directories for 'mix_v3_kernels_aic_device'
+[ 45%] Creating directories for 'mix_v3_kernels_aiv_device'
+[ 45%] Creating directories for 'mix_v3_kernels_host'
+[ 47%] No download step for 'mix_v3_kernels_aiv_device'
+[ 50%] No download step for 'mix_v3_kernels_aic_device'
+[ 52%] No download step for 'mix_v3_kernels_host'
+[ 54%] No update step for 'mix_v3_kernels_aiv_device'
+[ 59%] No update step for 'mix_v3_kernels_aic_device'
+[ 59%] No update step for 'mix_v3_kernels_host'
+[ 61%] No patch step for 'mix_v3_kernels_aiv_device'
+[ 64%] No patch step for 'mix_v3_kernels_aic_device'
+[ 66%] No patch step for 'mix_v3_kernels_host'
+[ 69%] Performing configure step for 'mix_v3_kernels_aiv_device'
+[ 71%] Performing configure step for 'mix_v3_kernels_aic_device'
+[ 73%] Performing configure step for 'mix_v3_kernels_host'
+-- The C compiler identification is GNU 11.4.0
+-- The C compiler identification is GNU 11.4.0
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- The CXX compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting C compiler ABI info - done
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Detecting CXX compiler ABI info - done
+-- Detecting CXX compiler ABI info - done
+-- Generating done
+-- Build files have been written to: /opt/atomgit/mix_v3/build/mix_v3_kernels_aiv_device-prefix/src/mix_v3_kernels_aiv_device-build
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Configuring done
+-- Generating done
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    ASCEND_PYTHON_EXECUTABLE
+
+
+-- Build files have been written to: /opt/atomgit/mix_v3/build/mix_v3_kernels_host-prefix/src/mix_v3_kernels_host-build
+-- Generating done
+-- Build files have been written to: /opt/atomgit/mix_v3/build/mix_v3_kernels_aic_device-prefix/src/mix_v3_kernels_aic_device-build
+[ 76%] Performing build step for 'mix_v3_kernels_aiv_device'
+[ 78%] Performing build step for 'mix_v3_kernels_host'
+[ 80%] Performing build step for 'mix_v3_kernels_aic_device'
+[ 50%] Building CXX object CMakeFiles/device_obj.dir/opt/atomgit/mix_v3/build/auto_gen/mix_v3_kernels/auto_gen_micro_mix.cpp.o
+[ 66%] Building CXX object CMakeFiles/device_aic_obj.dir/opt/atomgit/mix_v3/build/auto_gen/mix_v3_kernels/auto_gen_micro_aic.cpp.o
+[ 33%] Building CXX object CMakeFiles/host_bisheng_obj.dir/opt/atomgit/mix_v3/micro_aic.cpp.o
+[ 66%] Building CXX object CMakeFiles/device_obj.dir/opt/atomgit/mix_v3/build/auto_gen/mix_v3_kernels/auto_gen_micro_mix.cpp.o
+[ 66%] Building CXX object CMakeFiles/host_bisheng_obj.dir/opt/atomgit/mix_v3/micro_mix.cpp.o
+[100%] Building CXX object CMakeFiles/host_bisheng_obj.dir/opt/atomgit/mix_v3/mix_v3_kernel.cpp.o
+[100%] Building CXX object CMakeFiles/device_obj.dir/opt/atomgit/mix_v3/build/auto_gen/mix_v3_kernels/auto_gen_mix_v3_kernel.cpp.o
+[100%] Building CXX object CMakeFiles/device_obj.dir/opt/atomgit/mix_v3/build/auto_gen/mix_v3_kernels/auto_gen_mix_v3_kernel.cpp.o
+[100%] Built target host_bisheng_obj
+[ 83%] Performing install step for 'mix_v3_kernels_host'
+[100%] Built target device_aic_obj
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld  -m aicorelinux -r  -Ttext=0 /opt/atomgit/mix_v3/build/mix_v3_kernels_aic_device-prefix/src/mix_v3_kernels_aic_device-build/CMakeFiles/device_aic_obj.dir/opt/atomgit/mix_v3/build/auto_gen/mix_v3_kernels/auto_gen_micro_aic.cpp.o -static -o /opt/atomgit/mix_v3/build/mix_v3_kernels_aic_device_dir/device_aic.o
+Consolidate compiler generated dependencies of target host_bisheng_obj
+[100%] Built target merge_aic_device_obj
+[100%] Built target host_bisheng_obj
+Install the project...
+-- Install configuration: "Release"
+-- Installing: /opt/atomgit/mix_v3/build/mix_v3_kernels_host_dir/./objects-Release/host_bisheng_obj/opt/atomgit/mix_v3/micro_aic.cpp.o
+-- Installing: /opt/atomgit/mix_v3/build/mix_v3_kernels_host_dir/./objects-Release/host_bisheng_obj/opt/atomgit/mix_v3/micro_mix.cpp.o
+-- Installing: /opt/atomgit/mix_v3/build/mix_v3_kernels_host_dir/./objects-Release/host_bisheng_obj/opt/atomgit/mix_v3/mix_v3_kernel.cpp.o
+[ 85%] Completed 'mix_v3_kernels_host'
+[ 85%] Built target mix_v3_kernels_host
+[100%] Built target device_obj
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld  -m aicorelinux -r  -Ttext=0 /opt/atomgit/mix_v3/build/mix_v3_kernels_aiv_device-prefix/src/mix_v3_kernels_aiv_device-build/CMakeFiles/device_obj.dir/opt/atomgit/mix_v3/build/auto_gen/mix_v3_kernels/auto_gen_micro_mix.cpp.o /opt/atomgit/mix_v3/build/mix_v3_kernels_aiv_device-prefix/src/mix_v3_kernels_aiv_device-build/CMakeFiles/device_obj.dir/opt/atomgit/mix_v3/build/auto_gen/mix_v3_kernels/auto_gen_mix_v3_kernel.cpp.o -static -o /opt/atomgit/mix_v3/build/mix_v3_kernels_aiv_device_dir/device.o
+[100%] Built target merge_device_obj
+[ 88%] No install step for 'mix_v3_kernels_aiv_device'
+[ 90%] Completed 'mix_v3_kernels_aiv_device'
+[ 90%] Built target mix_v3_kernels_aiv_device
+[100%] Built target device_obj
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld  -m aicorelinux -r  -Ttext=0 /opt/atomgit/mix_v3/build/mix_v3_kernels_aic_device-prefix/src/mix_v3_kernels_aic_device-build/CMakeFiles/device_obj.dir/opt/atomgit/mix_v3/build/auto_gen/mix_v3_kernels/auto_gen_micro_mix.cpp.o /opt/atomgit/mix_v3/build/mix_v3_kernels_aic_device-prefix/src/mix_v3_kernels_aic_device-build/CMakeFiles/device_obj.dir/opt/atomgit/mix_v3/build/auto_gen/mix_v3_kernels/auto_gen_mix_v3_kernel.cpp.o -static -o /opt/atomgit/mix_v3/build/mix_v3_kernels_aic_device_dir/device.o
+[100%] Built target merge_device_obj
+[ 92%] No install step for 'mix_v3_kernels_aic_device'
+[ 95%] Completed 'mix_v3_kernels_aic_device'
+[ 95%] Built target mix_v3_kernels_aic_device
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -x -m aicorelinux   -Ttext=0 /opt/atomgit/mix_v3/build/mix_v3_kernels_aic_device_dir/device.o /opt/atomgit/mix_v3/build/mix_v3_kernels_aiv_device_dir/device.o -static -o /opt/atomgit/mix_v3/build/mix_v3_kernels_merge_obj_dir/device.o
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -x -m aicorelinux   -Ttext=0 /opt/atomgit/mix_v3/build/mix_v3_kernels_aic_device_dir/device_aic.o -static -o /opt/atomgit/mix_v3/build/mix_v3_kernels_merge_obj_dir/device_aic.o
+[ 95%] Built target mix_v3_kernels_merge_obj
+[ 97%] Building CXX object CMakeFiles/mix_v3_kernels_host_stub_obj.dir/auto_gen/mix_v3_kernels/host_stub.cpp.o
+[ 97%] Built target mix_v3_kernels_host_stub_obj
+[100%] Linking CXX shared library lib/libmix_v3_kernels.so
+/usr/local/Ascend/cann-9.2.1/bin/ascendc_pack_kernel /opt/atomgit/mix_v3/build/CMakeFiles/mix_v3_kernels_host_stub_obj.dir/auto_gen/mix_v3_kernels/host_stub.cpp.o /opt/atomgit/mix_v3/build/mix_v3_kernels_merge_obj_dir/device.o 0 /opt/atomgit/mix_v3/build/CMakeFiles/mix_v3_kernels_host_stub_obj.dir/auto_gen/mix_v3_kernels/host_stub.cpp.o
+/usr/local/Ascend/cann-9.2.1/bin/ascendc_pack_kernel /opt/atomgit/mix_v3/build/CMakeFiles/mix_v3_kernels_host_stub_obj.dir/auto_gen/mix_v3_kernels/host_stub.cpp.o /opt/atomgit/mix_v3/build/mix_v3_kernels_merge_obj_dir/device_aic.o 2 /opt/atomgit/mix_v3/build/CMakeFiles/mix_v3_kernels_host_stub_obj.dir/auto_gen/mix_v3_kernels/host_stub.cpp.o
+recompile: /usr/bin/c++ -fPIC -O3 -DNDEBUG -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -s -shared -Wl,-soname,libmix_v3_kernels.so -o lib/libmix_v3_kernels.so CMakeFiles/mix_v3_kernels_host_stub_obj.dir/auto_gen/mix_v3_kernels/host_stub.cpp.o /opt/atomgit/mix_v3/build/mix_v3_kernels_host_dir/objects-Release/host_bisheng_obj/opt/atomgit/mix_v3/micro_aic.cpp.o /opt/atomgit/mix_v3/build/mix_v3_kernels_host_dir/objects-Release/host_bisheng_obj/opt/atomgit/mix_v3/micro_mix.cpp.o /opt/atomgit/mix_v3/build/mix_v3_kernels_host_dir/objects-Release/host_bisheng_obj/opt/atomgit/mix_v3/mix_v3_kernel.cpp.o    -L/usr/local/Ascend/cann-9.2.1/lib64  -L/usr/local/Ascend/cann-9.2.1/tools/simulator/Ascend910B4/lib  /usr/local/Ascend/cann-9.2.1/lib64/libascendc_runtime.a -lascend_dump -lc_sec
+[100%] Built target mix_v3_kernels
+Built OK: /opt/atomgit/mix_v3/build/lib/libmix_v3_kernels.so
+
+=== 2. Part A: Exact 0.1 us Micro-Breakdown under NPUGraph ===
+  empty_aic (AIC_ONLY)        :   3.82 us
+  empty_mix (MIX_AIC_1_2)     :  10.25 us
+  empty_mix + SyncAll<false>():  12.85 us (SyncAll delta = +2.60 us)
+
+  Pure AIC GEMM vs Official F.linear (L2-HOT, M=64):
+    (64,2560,4096) err=1.95e-03 | aclnn F.linear= 15.36 us | Our AIC_ONLY= 16.07 us | ratio=0.96x
+    (64,4096,4096) err=nan | aclnn F.linear= 25.09 us | Our AIC_ONLY= 21.12 us | ratio=1.19x
+    (64,5120,4096) err=nan | aclnn F.linear= 25.08 us | Our AIC_ONLY= 22.43 us | ratio=1.12x
+
+=== 3. Part B: V3 MIX Correctness + All-20-Core Cycle Timeline ===
+  (  1,2560) PASS max_abs=1.95e-03 | aiv_done=10.92 sync=13.74 | aic_done min/med/max=21.68/23.40/24.48 us
+  ( 16,2560) PASS max_abs=7.81e-03 | aiv_done=11.16 sync=13.02 | aic_done min/med/max=23.04/24.36/25.36 us
+  ( 32,2560) PASS max_abs=7.81e-03 | aiv_done=11.58 sync=13.16 | aic_done min/med/max=23.26/24.38/24.84 us
+  ( 64,2560) PASS max_abs=1.17e-02 | aiv_done=12.52 sync=13.40 | aic_done min/med/max=26.42/27.50/27.86 us
+  (128,2560) PASS max_abs=1.17e-02 | aiv_done=12.28 sync=13.20 | aic_done min/med/max=30.14/31.44/31.90 us
+  ( 16,4096) PASS max_abs=7.81e-03 | aiv_done= 7.52 sync=11.68 | aic_done min/med/max=24.58/26.34/27.66 us
+  ( 64,4096) PASS max_abs=1.17e-02 | aiv_done= 9.38 sync=11.92 | aic_done min/med/max=28.86/30.26/31.04 us
+  (128,4096) PASS max_abs=1.17e-02 | aiv_done=11.08 sync=14.70 | aic_done min/med/max=35.98/38.30/39.28 us
+  ( 16,5120) PASS max_abs=1.17e-02 | aiv_done=10.26 sync=11.82 | aic_done min/med/max=27.00/28.70/30.16 us
+  ( 64,5120) PASS max_abs=1.17e-02 | aiv_done= 9.90 sync=12.04 | aic_done min/med/max=31.64/32.48/33.14 us
+  (128,5120) PASS max_abs=1.17e-02 | aiv_done= 9.50 sync=10.50 | aic_done min/med/max=39.36/41.58/42.80 us
+
+=== 4. V3 L2-HOT NPUGraph Benchmark vs Official aclnn ===
+Shape (M,N,K)     | aclnn Pair |  aclnn Lin | MIX V3 ov0 | MIX V3 ov1 |      V3 vs Pair
+(  1,2560,4096)  |      15.94 |      12.94 |      19.86 |      19.86 |   0.80x (-24.6%)
+(  4,2560,4096)  |      15.55 |      12.93 |      21.15 |      20.44 |   0.76x (-31.5%)
+(  8,2560,4096)  |      15.69 |      12.76 |      21.59 |      21.28 |   0.74x (-35.7%)
+( 16,2560,4096)  |      17.54 |      13.71 |      22.31 |      22.28 |   0.79x (-27.1%)
+( 32,2560,4096)  |      20.79 |      14.80 |      24.51 |      24.65 |   0.85x (-17.9%)
+( 64,2560,4096)  |      21.59 |      15.05 |      25.70 |      26.04 |   0.84x (-19.0%)
+(128,2560,4096)  |      26.06 |      18.21 |      32.96 |      32.44 |   0.80x (-24.5%)
+(  1,4096,4096)  |      20.56 |      17.75 |      24.24 |      23.72 |   0.87x (-15.4%)
+(  4,4096,4096)  |      20.28 |      17.70 |      24.75 |      24.18 |   0.84x (-19.2%)
+(  8,4096,4096)  |      20.86 |      17.78 |      25.10 |      24.35 |   0.86x (-16.7%)
+( 16,4096,4096)  |      21.43 |      17.51 |      26.11 |      25.64 |   0.84x (-19.6%)
+( 32,4096,4096)  |      26.45 |      20.44 |      28.05 |      28.17 |   0.94x ( -6.0%)
+( 64,4096,4096)  |      31.44 |      24.95 |      31.29 |      31.20 |   1.01x ( +0.8%)
+(128,4096,4096)  |      37.94 |      29.97 |      41.48 |      39.60 |   0.96x ( -4.4%)
+(  1,5120,4096)  |      21.00 |      18.04 |      25.96 |      25.52 |   0.82x (-21.5%)
+(  4,5120,4096)  |      20.74 |      18.15 |      27.22 |      26.42 |   0.79x (-27.4%)
+(  8,5120,4096)  |      21.60 |      18.52 |      27.43 |      26.71 |   0.81x (-23.7%)
+( 16,5120,4096)  |      22.65 |      18.78 |      28.80 |      28.30 |   0.80x (-24.9%)
+( 32,5120,4096)  |      28.53 |      22.52 |      30.62 |      30.40 |   0.94x ( -6.6%)
+( 64,5120,4096)  |      31.79 |      25.24 |      34.30 |      32.80 |   0.97x ( -3.2%)
+(128,5120,4096)  |      39.46 |      31.22 |      47.68 |      46.26 |   0.85x (-17.2%)
+
+=== 5. V3 L2-COLD (>320 MB Weight Ring) NPUGraph Benchmark vs Official aclnn ===
+Shape (M,N,K)     | aclnn Pair |  aclnn Lin |   AIC_ONLY | MIX V3 ov1 |      V3 vs Pair
+(  1,2560,4096)  |      37.33 |      34.01 |      33.37 |      41.20 |   0.91x (-10.4%)
+( 16,2560,4096)  |      37.59 |      33.74 |      33.52 |      43.37 |   0.87x (-15.4%)
+( 32,2560,4096)  |      40.32 |      34.66 |      33.49 |      43.05 |   0.94x ( -6.8%)
+( 64,2560,4096)  |      40.18 |      33.76 |      34.24 |      43.59 |   0.92x ( -8.5%)
+(128,2560,4096)  |      42.59 |      34.87 |        --- |      46.76 |   0.91x ( -9.8%)
+(  1,4096,4096)  |      53.87 |      50.48 |      51.05 |      58.32 |   0.92x ( -8.3%)
+( 16,4096,4096)  |      55.20 |      51.18 |      51.31 |      60.22 |   0.92x ( -9.1%)
+( 32,4096,4096)  |      58.08 |      52.71 |      51.94 |      59.98 |   0.97x ( -3.3%)
+( 64,4096,4096)  |      58.77 |      52.45 |      52.69 |      61.96 |   0.95x ( -5.4%)
+(128,4096,4096)  |      61.78 |      54.12 |        --- |      65.94 |   0.94x ( -6.7%)
+(  1,5120,4096)  |      65.16 |      61.86 |      61.96 |      69.87 |   0.93x ( -7.2%)
+( 16,5120,4096)  |      66.71 |      62.47 |      62.39 |      71.56 |   0.93x ( -7.3%)
+( 32,5120,4096)  |      69.33 |      63.63 |      62.40 |      71.02 |   0.98x ( -2.4%)
+( 64,5120,4096)  |      68.60 |      62.16 |      62.76 |      72.51 |   0.95x ( -5.7%)
+(128,5120,4096)  |      71.16 |      63.62 |        --- |      75.78 |   0.94x ( -6.5%)
+
+MIX_V3_COMPLETE_SUCCESS

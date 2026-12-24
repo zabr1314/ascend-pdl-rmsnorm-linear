@@ -1,0 +1,300 @@
+/opt/venv/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.2.1 owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/opt/venv/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.2.1/aarch64-linux/ascend_ops_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/opt/venv/lib/python3.11/site-packages/torch_npu/utils/_path_manager.py:66: UserWarning: Permission mismatch: The owner of /opt/venv/lib/python3.11/site-packages/torch_npu/lib/libop_plugin_atb.so does not match.
+  warnings.warn(f"Permission mismatch: The owner of {path} does not match.")
+/opt/venv/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.2.1 owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/opt/venv/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.2.1/aarch64-linux/ascend_ops_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+=== 1. Building libv4_kernels.so ===
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /opt/atomgit/pdl_mix_v4/build
+[  2%] Creating directories for 'v4_kernels_precompile'
+[  4%] No download step for 'v4_kernels_precompile'
+[  7%] No update step for 'v4_kernels_precompile'
+[  9%] No patch step for 'v4_kernels_precompile'
+[ 11%] Performing configure step for 'v4_kernels_precompile'
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    DYNAMIC_MODE
+    INCLUDE_DIR
+
+
+-- Build files have been written to: /opt/atomgit/pdl_mix_v4/build/v4_kernels_precompile-prefix/src/v4_kernels_precompile-build
+[ 14%] Performing build step for 'v4_kernels_precompile'
+[ 25%] Building CXX object CMakeFiles/precompile_obj.dir/opt/atomgit/pdl_mix_v4/aiv_rmsnorm_v4.cpp.o
+[ 50%] Building CXX object CMakeFiles/precompile_obj.dir/opt/atomgit/pdl_mix_v4/aic_linear_v4.cpp.o
+[ 75%] Building CXX object CMakeFiles/precompile_obj.dir/opt/atomgit/pdl_mix_v4/mix_v4_kernel.cpp.o
+[100%] Building CXX object CMakeFiles/precompile_obj.dir/opt/atomgit/pdl_mix_v4/micro_probes.cpp.o
+[100%] Built target precompile_obj
+[100%] Built target check_src_template
+[ 16%] No install step for 'v4_kernels_precompile'
+[ 19%] Completed 'v4_kernels_precompile'
+[ 19%] Built target v4_kernels_precompile
+[ 21%] Creating directories for 'v4_kernels_preprocess'
+[ 23%] No download step for 'v4_kernels_preprocess'
+[ 26%] No update step for 'v4_kernels_preprocess'
+[ 28%] No patch step for 'v4_kernels_preprocess'
+[ 30%] Performing configure step for 'v4_kernels_preprocess'
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /opt/atomgit/pdl_mix_v4/build/v4_kernels_preprocess-prefix/src/v4_kernels_preprocess-build
+[ 33%] Performing build step for 'v4_kernels_preprocess'
+[ 33%] Building CXX object CMakeFiles/aiv_obj.dir/opt/atomgit/pdl_mix_v4/aiv_rmsnorm_v4.cpp.o
+[ 33%] Building CXX object CMakeFiles/preprocess_obj.dir/opt/atomgit/pdl_mix_v4/aic_linear_v4.cpp.o
+[ 33%] Building CXX object CMakeFiles/aic_obj.dir/opt/atomgit/pdl_mix_v4/aiv_rmsnorm_v4.cpp.o
+[ 33%] Building CXX object CMakeFiles/preprocess_obj.dir/opt/atomgit/pdl_mix_v4/aiv_rmsnorm_v4.cpp.o
+[ 41%] Building CXX object CMakeFiles/aiv_obj.dir/opt/atomgit/pdl_mix_v4/aic_linear_v4.cpp.o
+[ 50%] Building CXX object CMakeFiles/preprocess_obj.dir/opt/atomgit/pdl_mix_v4/mix_v4_kernel.cpp.o
+[ 58%] Building CXX object CMakeFiles/preprocess_obj.dir/opt/atomgit/pdl_mix_v4/micro_probes.cpp.o
+[ 58%] Built target preprocess_obj
+[ 66%] Building CXX object CMakeFiles/aiv_obj.dir/opt/atomgit/pdl_mix_v4/mix_v4_kernel.cpp.o
+[ 75%] Building CXX object CMakeFiles/aic_obj.dir/opt/atomgit/pdl_mix_v4/aic_linear_v4.cpp.o
+[ 83%] Building CXX object CMakeFiles/aic_obj.dir/opt/atomgit/pdl_mix_v4/mix_v4_kernel.cpp.o
+[ 91%] Building CXX object CMakeFiles/aic_obj.dir/opt/atomgit/pdl_mix_v4/micro_probes.cpp.o
+[100%] Building CXX object CMakeFiles/aiv_obj.dir/opt/atomgit/pdl_mix_v4/micro_probes.cpp.o
+[100%] Built target aiv_obj
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/pdl_mix_v4/build/v4_kernels_preprocess-prefix/src/v4_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/pdl_mix_v4/aiv_rmsnorm_v4.cpp.o -o /opt/atomgit/pdl_mix_v4/build/v4_kernels_preprocess-prefix/src/v4_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/pdl_mix_v4/aiv_rmsnorm_v4.cpp.o/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/pdl_mix_v4/build/v4_kernels_preprocess-prefix/src/v4_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/pdl_mix_v4/aic_linear_v4.cpp.o -o /opt/atomgit/pdl_mix_v4/build/v4_kernels_preprocess-prefix/src/v4_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/pdl_mix_v4/aic_linear_v4.cpp.o/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/pdl_mix_v4/build/v4_kernels_preprocess-prefix/src/v4_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/pdl_mix_v4/mix_v4_kernel.cpp.o -o /opt/atomgit/pdl_mix_v4/build/v4_kernels_preprocess-prefix/src/v4_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/pdl_mix_v4/mix_v4_kernel.cpp.o/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/pdl_mix_v4/build/v4_kernels_preprocess-prefix/src/v4_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/pdl_mix_v4/micro_probes.cpp.o -o /opt/atomgit/pdl_mix_v4/build/v4_kernels_preprocess-prefix/src/v4_kernels_preprocess-build/CMakeFiles/aiv_obj.dir/opt/atomgit/pdl_mix_v4/micro_probes.cpp.o[100%] Built target merge_aiv_obj_text
+[100%] Built target aic_obj
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/pdl_mix_v4/build/v4_kernels_preprocess-prefix/src/v4_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/pdl_mix_v4/aiv_rmsnorm_v4.cpp.o -o /opt/atomgit/pdl_mix_v4/build/v4_kernels_preprocess-prefix/src/v4_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/pdl_mix_v4/aiv_rmsnorm_v4.cpp.o/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/pdl_mix_v4/build/v4_kernels_preprocess-prefix/src/v4_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/pdl_mix_v4/aic_linear_v4.cpp.o -o /opt/atomgit/pdl_mix_v4/build/v4_kernels_preprocess-prefix/src/v4_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/pdl_mix_v4/aic_linear_v4.cpp.o/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/pdl_mix_v4/build/v4_kernels_preprocess-prefix/src/v4_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/pdl_mix_v4/mix_v4_kernel.cpp.o -o /opt/atomgit/pdl_mix_v4/build/v4_kernels_preprocess-prefix/src/v4_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/pdl_mix_v4/mix_v4_kernel.cpp.o/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -m aicorelinux -Ttext=0 /opt/atomgit/pdl_mix_v4/build/v4_kernels_preprocess-prefix/src/v4_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/pdl_mix_v4/micro_probes.cpp.o -o /opt/atomgit/pdl_mix_v4/build/v4_kernels_preprocess-prefix/src/v4_kernels_preprocess-build/CMakeFiles/aic_obj.dir/opt/atomgit/pdl_mix_v4/micro_probes.cpp.o[100%] Built target merge_aic_obj_text
+[100%] Built target _host_cpp
+[ 35%] No install step for 'v4_kernels_preprocess'
+[ 38%] Completed 'v4_kernels_preprocess'
+[ 38%] Built target v4_kernels_preprocess
+[ 40%] Creating directories for 'v4_kernels_host'
+[ 42%] Creating directories for 'v4_kernels_aic_device'
+[ 45%] Creating directories for 'v4_kernels_aiv_device'
+[ 47%] No download step for 'v4_kernels_host'
+[ 52%] No download step for 'v4_kernels_aiv_device'
+[ 52%] No download step for 'v4_kernels_aic_device'
+[ 54%] No update step for 'v4_kernels_host'
+[ 57%] No update step for 'v4_kernels_aic_device'
+[ 59%] No update step for 'v4_kernels_aiv_device'
+[ 61%] No patch step for 'v4_kernels_host'
+[ 66%] No patch step for 'v4_kernels_aiv_device'
+[ 66%] No patch step for 'v4_kernels_aic_device'
+[ 69%] Performing configure step for 'v4_kernels_host'
+[ 73%] Performing configure step for 'v4_kernels_aic_device'
+[ 73%] Performing configure step for 'v4_kernels_aiv_device'
+-- The C compiler identification is GNU 11.4.0
+-- The C compiler identification is GNU 11.4.0
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- The CXX compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features - done
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Detecting CXX compiler ABI info - done
+-- Detecting CXX compiler ABI info - done
+-- Generating done
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    ASCEND_PYTHON_EXECUTABLE
+
+
+-- Build files have been written to: /opt/atomgit/pdl_mix_v4/build/v4_kernels_host-prefix/src/v4_kernels_host-build
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Configuring done
+-- Generating done
+-- Generating done
+-- Build files have been written to: /opt/atomgit/pdl_mix_v4/build/v4_kernels_aic_device-prefix/src/v4_kernels_aic_device-build
+-- Build files have been written to: /opt/atomgit/pdl_mix_v4/build/v4_kernels_aiv_device-prefix/src/v4_kernels_aiv_device-build
+[ 76%] Performing build step for 'v4_kernels_host'
+[ 78%] Performing build step for 'v4_kernels_aic_device'
+[ 80%] Performing build step for 'v4_kernels_aiv_device'
+[ 25%] Building CXX object CMakeFiles/host_bisheng_obj.dir/opt/atomgit/pdl_mix_v4/aiv_rmsnorm_v4.cpp.o
+[ 50%] Building CXX object CMakeFiles/host_bisheng_obj.dir/opt/atomgit/pdl_mix_v4/aic_linear_v4.cpp.o
+[ 50%] Building CXX object CMakeFiles/device_obj.dir/opt/atomgit/pdl_mix_v4/build/auto_gen/v4_kernels/auto_gen_mix_v4_kernel.cpp.o
+[ 33%] Building CXX object CMakeFiles/device_obj.dir/opt/atomgit/pdl_mix_v4/build/auto_gen/v4_kernels/auto_gen_mix_v4_kernel.cpp.o
+[ 75%] Building CXX object CMakeFiles/host_bisheng_obj.dir/opt/atomgit/pdl_mix_v4/mix_v4_kernel.cpp.o
+[ 66%] Building CXX object CMakeFiles/device_aiv_obj.dir/opt/atomgit/pdl_mix_v4/build/auto_gen/v4_kernels/auto_gen_aiv_rmsnorm_v4.cpp.o
+[100%] Building CXX object CMakeFiles/host_bisheng_obj.dir/opt/atomgit/pdl_mix_v4/micro_probes.cpp.o
+[100%] Built target host_bisheng_obj
+[ 83%] Performing install step for 'v4_kernels_host'
+Consolidate compiler generated dependencies of target host_bisheng_obj
+[ 66%] Built target device_obj
+[100%] Built target host_bisheng_obj
+[100%] Building CXX object CMakeFiles/device_aiv_obj.dir/opt/atomgit/pdl_mix_v4/build/auto_gen/v4_kernels/auto_gen_micro_probes.cpp.o
+Install the project...
+-- Install configuration: "Release"
+-- Installing: /opt/atomgit/pdl_mix_v4/build/v4_kernels_host_dir/./objects-Release/host_bisheng_obj/opt/atomgit/pdl_mix_v4/aiv_rmsnorm_v4.cpp.o
+-- Installing: /opt/atomgit/pdl_mix_v4/build/v4_kernels_host_dir/./objects-Release/host_bisheng_obj/opt/atomgit/pdl_mix_v4/aic_linear_v4.cpp.o
+-- Installing: /opt/atomgit/pdl_mix_v4/build/v4_kernels_host_dir/./objects-Release/host_bisheng_obj/opt/atomgit/pdl_mix_v4/mix_v4_kernel.cpp.o
+-- Installing: /opt/atomgit/pdl_mix_v4/build/v4_kernels_host_dir/./objects-Release/host_bisheng_obj/opt/atomgit/pdl_mix_v4/micro_probes.cpp.o
+[ 85%] Completed 'v4_kernels_host'
+[ 85%] Built target v4_kernels_host
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld  -m aicorelinux -r  -Ttext=0 /opt/atomgit/pdl_mix_v4/build/v4_kernels_aiv_device-prefix/src/v4_kernels_aiv_device-build/CMakeFiles/device_obj.dir/opt/atomgit/pdl_mix_v4/build/auto_gen/v4_kernels/auto_gen_mix_v4_kernel.cpp.o -static -o /opt/atomgit/pdl_mix_v4/build/v4_kernels_aiv_device_dir/device.o
+[100%] Built target merge_device_obj
+[100%] Building CXX object CMakeFiles/device_aic_obj.dir/opt/atomgit/pdl_mix_v4/build/auto_gen/v4_kernels/auto_gen_aic_linear_v4.cpp.o
+[100%] Built target device_aiv_obj
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld  -m aicorelinux -r  -Ttext=0 /opt/atomgit/pdl_mix_v4/build/v4_kernels_aiv_device-prefix/src/v4_kernels_aiv_device-build/CMakeFiles/device_aiv_obj.dir/opt/atomgit/pdl_mix_v4/build/auto_gen/v4_kernels/auto_gen_aiv_rmsnorm_v4.cpp.o /opt/atomgit/pdl_mix_v4/build/v4_kernels_aiv_device-prefix/src/v4_kernels_aiv_device-build/CMakeFiles/device_aiv_obj.dir/opt/atomgit/pdl_mix_v4/build/auto_gen/v4_kernels/auto_gen_micro_probes.cpp.o -static -o /opt/atomgit/pdl_mix_v4/build/v4_kernels_aiv_device_dir/device_aiv.o
+[100%] Built target merge_aiv_device_obj
+[ 88%] No install step for 'v4_kernels_aiv_device'
+[ 90%] Completed 'v4_kernels_aiv_device'
+[ 90%] Built target v4_kernels_aiv_device
+[100%] Built target device_obj
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld  -m aicorelinux -r  -Ttext=0 /opt/atomgit/pdl_mix_v4/build/v4_kernels_aic_device-prefix/src/v4_kernels_aic_device-build/CMakeFiles/device_obj.dir/opt/atomgit/pdl_mix_v4/build/auto_gen/v4_kernels/auto_gen_mix_v4_kernel.cpp.o -static -o /opt/atomgit/pdl_mix_v4/build/v4_kernels_aic_device_dir/device.o
+[100%] Built target merge_device_obj
+[100%] Built target device_aic_obj
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld  -m aicorelinux -r  -Ttext=0 /opt/atomgit/pdl_mix_v4/build/v4_kernels_aic_device-prefix/src/v4_kernels_aic_device-build/CMakeFiles/device_aic_obj.dir/opt/atomgit/pdl_mix_v4/build/auto_gen/v4_kernels/auto_gen_aic_linear_v4.cpp.o -static -o /opt/atomgit/pdl_mix_v4/build/v4_kernels_aic_device_dir/device_aic.o
+[100%] Built target merge_aic_device_obj
+[ 92%] No install step for 'v4_kernels_aic_device'
+[ 95%] Completed 'v4_kernels_aic_device'
+[ 95%] Built target v4_kernels_aic_device
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -x -m aicorelinux   -Ttext=0 /opt/atomgit/pdl_mix_v4/build/v4_kernels_aic_device_dir/device.o /opt/atomgit/pdl_mix_v4/build/v4_kernels_aiv_device_dir/device.o -static -o /opt/atomgit/pdl_mix_v4/build/v4_kernels_merge_obj_dir/device.o
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -x -m aicorelinux   -Ttext=0 /opt/atomgit/pdl_mix_v4/build/v4_kernels_aic_device_dir/device_aic.o -static -o /opt/atomgit/pdl_mix_v4/build/v4_kernels_merge_obj_dir/device_aic.o
+/usr/local/Ascend/cann-9.2.1/aarch64-linux/ccec_compiler/bin/ld.lld -x -m aicorelinux   -Ttext=0 /opt/atomgit/pdl_mix_v4/build/v4_kernels_aiv_device_dir/device_aiv.o -static -o /opt/atomgit/pdl_mix_v4/build/v4_kernels_merge_obj_dir/device_aiv.o
+[ 95%] Built target v4_kernels_merge_obj
+[ 97%] Building CXX object CMakeFiles/v4_kernels_host_stub_obj.dir/auto_gen/v4_kernels/host_stub.cpp.o
+[ 97%] Built target v4_kernels_host_stub_obj
+[100%] Linking CXX shared library lib/libv4_kernels.so
+/usr/local/Ascend/cann-9.2.1/bin/ascendc_pack_kernel /opt/atomgit/pdl_mix_v4/build/CMakeFiles/v4_kernels_host_stub_obj.dir/auto_gen/v4_kernels/host_stub.cpp.o /opt/atomgit/pdl_mix_v4/build/v4_kernels_merge_obj_dir/device.o 0 /opt/atomgit/pdl_mix_v4/build/CMakeFiles/v4_kernels_host_stub_obj.dir/auto_gen/v4_kernels/host_stub.cpp.o
+/usr/local/Ascend/cann-9.2.1/bin/ascendc_pack_kernel /opt/atomgit/pdl_mix_v4/build/CMakeFiles/v4_kernels_host_stub_obj.dir/auto_gen/v4_kernels/host_stub.cpp.o /opt/atomgit/pdl_mix_v4/build/v4_kernels_merge_obj_dir/device_aiv.o 1 /opt/atomgit/pdl_mix_v4/build/CMakeFiles/v4_kernels_host_stub_obj.dir/auto_gen/v4_kernels/host_stub.cpp.o
+/usr/local/Ascend/cann-9.2.1/bin/ascendc_pack_kernel /opt/atomgit/pdl_mix_v4/build/CMakeFiles/v4_kernels_host_stub_obj.dir/auto_gen/v4_kernels/host_stub.cpp.o /opt/atomgit/pdl_mix_v4/build/v4_kernels_merge_obj_dir/device_aic.o 2 /opt/atomgit/pdl_mix_v4/build/CMakeFiles/v4_kernels_host_stub_obj.dir/auto_gen/v4_kernels/host_stub.cpp.o
+recompile: /usr/bin/c++ -fPIC -O3 -DNDEBUG -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -s -shared -Wl,-soname,libv4_kernels.so -o lib/libv4_kernels.so CMakeFiles/v4_kernels_host_stub_obj.dir/auto_gen/v4_kernels/host_stub.cpp.o /opt/atomgit/pdl_mix_v4/build/v4_kernels_host_dir/objects-Release/host_bisheng_obj/opt/atomgit/pdl_mix_v4/aic_linear_v4.cpp.o /opt/atomgit/pdl_mix_v4/build/v4_kernels_host_dir/objects-Release/host_bisheng_obj/opt/atomgit/pdl_mix_v4/aiv_rmsnorm_v4.cpp.o /opt/atomgit/pdl_mix_v4/build/v4_kernels_host_dir/objects-Release/host_bisheng_obj/opt/atomgit/pdl_mix_v4/micro_probes.cpp.o /opt/atomgit/pdl_mix_v4/build/v4_kernels_host_dir/objects-Release/host_bisheng_obj/opt/atomgit/pdl_mix_v4/mix_v4_kernel.cpp.o    -L/usr/local/Ascend/cann-9.2.1/lib64  -L/usr/local/Ascend/cann-9.2.1/tools/simulator/Ascend910B4/lib  /usr/local/Ascend/cann-9.2.1/lib64/libascendc_runtime.a -lascend_dump -lc_sec
+[100%] Built target v4_kernels
+Built OK: /opt/atomgit/pdl_mix_v4/build/lib/libv4_kernels.so
+
+=== 2. Part A: Empty Task & Fork/Join Micro-Probes (NPUGraph P50) ===
+  empty_aiv(1)                :   2.96 us
+  empty_aiv(40)               :   5.41 us
+  empty_dual_stream (fork+join):   5.91 us
+
+=== 3. Correctness + 50 Mutated-Input ACLGraph Replays (ALL 3 Modes) ===
+  (  1,2560,4096) PASS: Serial=0.00e+00 PDL=0.00e+00 MIX=0.00e+00
+  (  7,2560,4096) PASS: Serial=0.00e+00 PDL=0.00e+00 MIX=0.00e+00
+  ( 16,2560,4096) PASS: Serial=1.95e-03 PDL=1.95e-03 MIX=1.95e-03
+  ( 32,2560,4096) PASS: Serial=1.95e-03 PDL=1.95e-03 MIX=1.95e-03
+  ( 64,2560,4096) PASS: Serial=1.95e-03 PDL=1.95e-03 MIX=1.95e-03
+  (128,2560,4096) PASS: Serial=1.95e-03 PDL=1.95e-03 MIX=1.95e-03
+  ( 16,4096,4096) PASS: Serial=1.95e-03 PDL=1.95e-03 MIX=1.95e-03
+  ( 64,4096,4096) PASS: Serial=1.95e-03 PDL=1.95e-03 MIX=1.95e-03 + 50x mutated ACLGraph replays (PDL & MIX_V4) PASS!
+  (128,4096,4096) PASS: Serial=1.95e-03 PDL=1.95e-03 MIX=1.95e-03
+  ( 16,5120,4096) PASS: Serial=1.95e-03 PDL=1.95e-03 MIX=1.95e-03
+  ( 64,5120,4096) PASS: Serial=1.95e-03 PDL=1.95e-03 MIX=1.95e-03
+  (128,5120,4096) PASS: Serial=3.91e-03 PDL=3.91e-03 MIX=3.91e-03
+
+=== 4. Cycle-Accurate Overlap Timeline (PDL vs MIX_V4, 50 MHz) ===
+  (16,2560) PDL   : aiv=[ 0.00.. 8.50] | aic_start= 3.26 pref_iss= 6.50 flag_clr= 8.52 aic_done=17.30 us (handoff=+0.02 us)
+  (16,2560) MIX_V4: aiv=[ 6.56..12.70] | aic_start= 0.00 pref_iss= 5.34 flag_clr=12.76 aic_done=19.86 us (handoff=+0.06 us)
+  (64,4096) PDL   : aiv=[ 0.00..21.60] | aic_start= 4.14 pref_iss= 7.30 flag_clr=21.90 aic_done=38.82 us (handoff=+0.30 us)
+  (64,4096) MIX_V4: aiv=[ 0.00..18.70] | aic_start= 4.70 pref_iss= 5.04 flag_clr=18.86 aic_done=33.62 us (handoff=+0.16 us)
+  (64,5120) PDL   : aiv=[ 0.00..24.02] | aic_start= 4.98 pref_iss= 9.40 flag_clr=24.24 aic_done=43.62 us (handoff=+0.22 us)
+  (64,5120) MIX_V4: aiv=[ 0.00..18.62] | aic_start= 5.32 pref_iss= 6.42 flag_clr=18.84 aic_done=39.44 us (handoff=+0.22 us)
+
+=== 5. L2-HOT 4-WAY SHOWDOWN under NPUGraph (P50 us) ===
+Shape (M,N,K)    | aclnnPair | aclnnLin |   OurAIC |   Serial |   PDL_V4 |   MIX_V4 |  Best vs aclnnPair
+(  1,2560,4096) |     15.93 |    12.99 |    11.68 |    13.86 |    14.65 |    19.25 | Ser  1.15x (+13.0%)
+(  4,2560,4096) |     15.29 |    12.65 |    12.10 |    14.20 |    15.30 |    20.06 | Ser  1.08x ( +7.1%)
+(  8,2560,4096) |     15.72 |    12.67 |    12.24 |    15.02 |    16.10 |    20.75 | Ser  1.05x ( +4.4%)
+( 16,2560,4096) |     17.49 |    13.66 |    13.14 |    16.51 |    18.42 |    22.99 | Ser  1.06x ( +5.6%)
+( 32,2560,4096) |     20.66 |    14.79 |    14.54 |    20.53 |    24.16 |    28.91 | Ser  1.01x ( +0.6%)
+( 64,2560,4096) |     21.66 |    15.12 |    16.59 |    24.37 |    29.79 |    33.42 | Ser  0.89x (-12.5%)
+(128,2560,4096) |     25.99 |    18.30 |    20.01 |    29.19 |    35.04 |    38.38 | Ser  0.89x (-12.3%)
+(  1,4096,4096) |     20.48 |    17.62 |    15.47 |    17.45 |    17.65 |    23.33 | Ser  1.17x (+14.8%)
+(  4,4096,4096) |     20.34 |    17.76 |    15.83 |    17.97 |    18.33 |    23.78 | Ser  1.13x (+11.7%)
+(  8,4096,4096) |     20.85 |    17.89 |    16.03 |    18.70 |    19.68 |    25.11 | Ser  1.12x (+10.3%)
+( 16,4096,4096) |     21.21 |    17.28 |    16.79 |    20.50 |    22.80 |    27.64 | Ser  1.03x ( +3.3%)
+( 32,4096,4096) |     26.38 |    20.48 |    19.78 |    25.51 |    29.42 |    33.65 | Ser  1.03x ( +3.3%)
+( 64,4096,4096) |     31.50 |    25.07 |    21.65 |    29.47 |    34.62 |    40.09 | Ser  1.07x ( +6.4%)
+(128,4096,4096) |     37.77 |    30.05 |    27.67 |    36.13 |    41.30 |    46.69 | Ser  1.05x ( +4.3%)
+(  1,5120,4096) |     21.23 |    18.30 |    17.92 |    19.98 |    20.41 |    26.22 | Ser  1.06x ( +5.9%)
+(  4,5120,4096) |     21.13 |    18.58 |    18.08 |    20.31 |    20.95 |    26.61 | Ser  1.04x ( +3.9%)
+(  8,5120,4096) |     22.06 |    18.98 |    18.20 |    20.85 |    22.33 |    27.77 | Ser  1.06x ( +5.5%)
+( 16,5120,4096) |     22.76 |    18.96 |    18.89 |    22.12 |    24.58 |    29.90 | Ser  1.03x ( +2.8%)
+( 32,5120,4096) |     28.43 |    22.34 |    21.12 |    27.06 |    30.37 |    34.68 | Ser  1.05x ( +4.8%)
+( 64,5120,4096) |     31.78 |    25.26 |    23.05 |    31.05 |    35.87 |    40.33 | Ser  1.02x ( +2.3%)
+(128,5120,4096) |     38.82 |    31.13 |    34.93 |    43.36 |    49.30 |    55.35 | Ser  0.90x (-11.7%)
+
+=== 6. L2-COLD (>320 MB Multi-Layer Decode) 4-WAY SHOWDOWN under NPUGraph (P50 us) ===
+Shape (M,N,K)    | aclnnPair | aclnnLin |   OurAIC |   Serial |   PDL_V4 |   MIX_V4 |  Best vs aclnnPair
+(  1,2560,4096) |     37.69 |    34.20 |    33.23 |    35.70 |    34.74 |    39.13 | PDL  1.08x ( +7.8%)
+(  8,2560,4096) |     37.49 |    34.19 |    33.58 |    36.36 |    34.90 |    39.60 | PDL  1.07x ( +6.9%)
+( 16,2560,4096) |     37.98 |    33.97 |    34.11 |    37.51 |    35.48 |    40.16 | PDL  1.07x ( +6.6%)
+( 32,2560,4096) |     40.46 |    34.94 |    35.03 |    40.22 |    39.54 |    43.48 | PDL  1.02x ( +2.3%)
+( 64,2560,4096) |     41.36 |    34.19 |    36.10 |    43.13 |    44.28 |    47.38 | Ser  0.96x ( -4.3%)
+(128,2560,4096) |     42.98 |    35.25 |    37.32 |    44.87 |    49.57 |    52.68 | Ser  0.96x ( -4.4%)
+(  1,4096,4096) |     54.29 |    50.57 |    50.06 |    52.37 |    51.31 |    55.98 | PDL  1.06x ( +5.5%)
+(  8,4096,4096) |     54.31 |    50.74 |    50.40 |    53.46 |    51.57 |    56.21 | PDL  1.05x ( +5.0%)
+( 16,4096,4096) |     55.28 |    51.45 |    51.10 |    54.67 |    52.18 |    57.29 | PDL  1.06x ( +5.6%)
+( 32,4096,4096) |     58.21 |    52.82 |    51.82 |    57.41 |    57.46 |    61.70 | Ser  1.01x ( +1.4%)
+( 64,4096,4096) |     59.76 |    53.45 |    52.94 |    60.06 |    61.78 |    66.45 | Ser  1.00x ( -0.5%)
+(128,4096,4096) |     62.67 |    55.28 |    55.66 |    63.89 |    67.80 |    72.43 | Ser  0.98x ( -2.0%)
+(  1,5120,4096) |     65.37 |    61.72 |    61.10 |    63.56 |    62.51 |    67.14 | PDL  1.05x ( +4.4%)
+(  8,5120,4096) |     65.43 |    61.92 |    61.49 |    64.40 |    63.24 |    67.69 | PDL  1.03x ( +3.4%)
+( 16,5120,4096) |     66.55 |    62.45 |    61.97 |    65.71 |    64.26 |    69.39 | PDL  1.04x ( +3.4%)
+( 32,5120,4096) |     69.24 |    63.51 |    62.56 |    68.16 |    66.49 |    71.48 | PDL  1.04x ( +4.0%)
+( 64,5120,4096) |     69.61 |    62.83 |    63.48 |    70.97 |    70.87 |    75.25 | PDL  0.98x ( -1.8%)
+(128,5120,4096) |     72.18 |    64.34 |    68.19 |    74.72 |    79.53 |    84.25 | Ser  0.97x ( -3.5%)
+
+PDL_VS_MIX_V4_COMPLETE_SUCCESS
