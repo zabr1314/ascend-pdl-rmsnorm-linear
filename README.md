@@ -13,8 +13,8 @@ Built to empirically test the open architectural questions in [vllm-project/vllm
      - **`aclnnOut` (`torch.matmul(..., out=y)`) on 18 / 18 shapes** (`1.04×–1.10×`, **`-3.7%` to `-8.9%`**) — note `aclnnOut` and `aclnnPair` (`F.linear`) are within `±0.1 µs` inside `NPUGraph`, confirming output buffer allocation does not skew the baseline.
      - **`aclnnNZ` (`torch_npu.npu_format_cast(w, 29)`, `FRACTAL_NZ` weights) on 18 / 18 shapes** (`1.02×–1.09×`, **`-2.0%` to `-8.6%`**).
      - **Identical `Serial` (`OurAIV -> OurAIC`) on 18 / 18 shapes** (**`+1.7%` to `+10.3%`** pure PDL overlap gain, saving `0.88–5.89 µs`). Notably on `(64/128, 2560/4096/5120)`, `Serial` alone is *slower* than `aclnnOut`/`aclnnNZ`, and **pure PDL overlap alone** flips those shapes into clean wins.
-2. **19 / 21 Wins on L2-Hot Single-Layer `NPUGraph` (Up to `1.19×` vs `aclnnOut` & `aclnnNZ`):**
-   - Wins 19 / 21 shapes vs `aclnnOut` and `aclnnNZ` (up to **`-16.2%`** at `(1, 4096)` and **`-14.7%`** vs `aclnnNZ` at `(64, 4096)`), and transparently loses 2 shapes (`(64, 2560)` and `(128, 2560)` by `-4.0%` vs `aclnnOut`, where our `OurAIV` and `OurAIC` trail `aclnn` at `N=2560`).
+2. **19 / 21 Wins vs `aclnnOut` (`18 / 21` vs `aclnnNZ`) on L2-Hot Single-Layer `NPUGraph` (Up to `1.19×`):**
+   - Wins 19 / 21 shapes vs `aclnnOut` and 18 / 21 vs `aclnnNZ` (up to **`-16.2%`** at `(1, 4096)` and **`-14.7%`** vs `aclnnNZ` at `(64, 4096)`), transparently losing `(64, 2560)` and `(128, 2560)` (`-4.0%` vs `aclnnOut`) plus a `0.13 µs` margin vs `aclnnNZ` at `(8, 5120)` (`20.58` vs `20.71 µs`).
    - Gain attribution is separated explicitly below: at tiny L2-Hot shapes like `(1, 4096)` (`20.85 → 17.46 µs`), most of the gain comes from our 20-core fractal-aligned GEMM + lean `M=1` AIV (`Serial = 17.92 µs`), while pure PDL overlap contributes `+0.46 µs` (`+2.6%`); at `(1/4/8, 2560)`, `Serial` beats `PDL_V6` by `0.11–0.34 µs` (`-0.7%` to `-2.4%`) due to fork/join overhead. At `M ∈ {32, 64, 128}`, pure PDL overlap delivers **`+4.6%` to `+11.3%`** on top of `Serial`.
 3. **Fair `MIX_AIC_1_2` Architecture Finding — Native HW `CrossCoreSetFlag<0x2>` Wins *In-Kernel*, Yet Dual-Stream PDL Wins *End-to-End* on All 39 / 39 Shapes:**
    - In V6, `MIX_V6` uses **zero GM flags and zero `gm_dcci`**: all 40 AIVs drain `PIPE_MTE3`, execute `AscendC::SyncAll<true>()`, and fire native hardware `AscendC::CrossCoreSetFlag<0x2, PIPE_MTE3>(6)` into paired AIC `AscendC::CrossCoreWaitFlag(6)`.
@@ -78,7 +78,7 @@ Raw verbatim V6 log generated directly by `scripts/run_bench.py`: [`results/910b
 | `(64,5120,4096)` | `69.65` | `69.80` | `67.88` | `63.16` | `63.94` | `71.21` | **`66.53`** | `69.74` | `+6.6%` | `+2.1%` | **`+4.7%`** | **`+2.0%`** |
 | `(128,5120,4096)` | `72.42` | `72.56` | `71.10` | `65.18` | `65.19` | `72.90` | **`69.05`** | `72.92` | `+5.3%` | `-0.0%` | **`+4.8%`** | **`+2.9%`** |
 
-### L2-Hot Single-Layer Showdown — **19 / 21 Wins vs `aclnnOut` & `aclnnNZ`** (Selected + Both Losses Shown)
+### L2-Hot Single-Layer Showdown — **19 / 21 Wins vs `aclnnOut` (`18 / 21` vs `aclnnNZ`)** (Selected + Losses Shown)
 | Shape `(M,N,K)` | `aclnnOut` | `aclnnNZ` | `aclnnLin` | `OurAIC` | `Serial` | **`PDL_V6`** | `MIX_V6` | **`PDL/Ser`** | **`Best/Out`** |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `(1,2560,4096)` | `16.11` | `16.06` | `13.17` | `12.09` | **`14.26`** | `14.59` | `19.56` | `-2.3%` | `Ser +11.5%` |
